@@ -5,9 +5,8 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 
 ```winpca pca``` performs the windowed PC analyses on genotype or genotype likelihood data, respectively. When processing genotype likelihoods, core functions from [PCAngsd](https://github.com/Rosemeis/pcangsd) are employed, otherwise [scikit-allel](https://github.com/cggh/scikit-allel) is used for principal component analysis. ```winpca polarize``` attempts to harmonize the signs of the window's PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows and is useful to refine polarization manually. ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots for PC1 or PC2 which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome. ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes.
 
-
-<sub><sup>
-
+<br>
+<br>
 
 # ```winpca pca```
 
@@ -49,9 +48,9 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ```-t```/```--threads``` [ 2 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Number of threads. Multithreading is only used when by PCAngsd, i.e. when providing GL/PL variants.
- 
 
-<sub><sup>
+<br>
+<br>
 
 # ```winpca polarize```
 
@@ -76,7 +75,8 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```)
 
-<sub><sup>
+<br>
+<br>
 
 # ```winpca flip```
 
@@ -165,4 +165,4 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
-Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
