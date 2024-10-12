@@ -12,7 +12,7 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 ## positional arguments
 
 <b>VARIANT_FILE</b><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbspRelative or absolute path an optionally gzipped (.gz) input file containing variants. Variants may be hard-called genotypes (GT), genotype likelihoods (GL) or phred-scaled genotype likelihoods (PL). GT, GL or PL are supported for VCF or TSV input files, while BEAGLE files are expected to contain GL formatted likelihoods. Please refer to [File Format Specifications](https://github.com/MoritzBlumer/winpca/wiki/File-format-specifications) for more details.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp Relative or absolute path an optionally gzipped (.gz) input file containing variants. Variants may be hard-called genotypes (GT), genotype likelihoods (GL) or phred-scaled genotype likelihoods (PL). GT, GL or PL are supported for VCF or TSV input files, while BEAGLE files are expected to contain GL formatted likelihoods. Please refer to [File Format Specifications](https://github.com/MoritzBlumer/winpca/wiki/File-format-specifications) for more details.
 
 REGION
     Genomic region. Region must be specified in the format chrom:start-end, "chrom" being the sequence ID in the variant file (e.g. the CHROM column in a VCF), "start" being the start position and "end" the end position. To perform a WinPCA analysis for a an entire chr1 of size 12,562,894 bp, specify chr1:1-12562894. Alternatively, only a part of chromosome can be specified.
