@@ -143,6 +143,6 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosomes runs to be included in genome-wide plot.
 
 ```RUN IDs```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```.```RUN IDs```.```suffix```.  , format: e.g. {prefix}.{run_id}.pc_1.tsv.gz. Also used to determine plotting order.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX``````RUN ID``` + suffix (e.g. .pc_1.tsv.gz) will be used to load input files from different runs. The sequence of the specified ````RUN ID```s determines plotting order.
 
 ### optional arguments
