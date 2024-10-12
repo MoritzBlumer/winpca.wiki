@@ -89,10 +89,13 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 
 ### optional arguments
 ```-w```/```--windows```<br>
-Individual windows to be flipped
-Comma-separated list of positions (e.g. 100000) or regions (100000-250000) to flip or file with one position/region per line.
-  --r, --reflect        Set flag to flip all windows, i.e. reflect all values of the target chromosome. --r/--reflect is applied independently from -w/--windows, i.e. they can be combined.
-  -c, --principal_component 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
+
+```--r```/```--reflect```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag to reflect the entire chromosome, i.e. flip all windows. ```--r```/```--reflect``` is applied independently from ```-w```/```--windows``` and both can be combined.
+
+  -c, --principal_component [ 1 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip ('1', '2' or 'both').
 
 <sub><sup>
 
