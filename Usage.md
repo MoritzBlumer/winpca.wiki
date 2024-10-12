@@ -54,6 +54,9 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 <sub><sup>
 
 # ```winpca polarize```
+
+(Re)-polarize windowed PC data from a previous run. Overwrites input data.
+
 ### positional arguments
 
 ```PREFIX```<br>
@@ -77,7 +80,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 # ```winpca flip```
 
-Reflect 
+Flip/reflect windowed PC data from a previous run (multiply values by -1). Overwrites input data. 
 
 ### positional arguments
 
@@ -94,6 +97,9 @@ Comma-separated list of positions (e.g. 100000) or regions (100000-250000) to fl
 <sub><sup>
 
 # ```winpca chromplot```
+
+Plot PC1, PC2, heterozygosity and per window stats for a specified input chromosome.
+
 ### positional arguments
 
 ### optional arguments
@@ -101,6 +107,9 @@ Comma-separated list of positions (e.g. 100000) or regions (100000-250000) to fl
 <sub><sup>
 
 # ```winpca genomeplot```
+
+Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
+
 ### positional arguments
 
 ### optional arguments
