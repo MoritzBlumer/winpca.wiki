@@ -26,8 +26,8 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 ```-s```, ```--samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sample IDs to include in the analysis. IDs must be present in the specified. Accepts either a comma-separated list (without white spaces) or a file with one sample ID per line.
 
-```-w```, ```--window_size```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp) [default: 1000000].
+```-w```, ```--window_size```<br>[1000000]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp). default: 1000000].
 
 ```-i```, ```--increment```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Step size in base pairs (bp). [default: 10000].
