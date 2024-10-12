@@ -94,7 +94,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 ```--r```/```--reflect```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag to reflect the entire chromosome, i.e. flip all windows. ```--r```/```--reflect``` is applied independently from ```-w```/```--windows``` and both can be combined.
 
-  -c, --principal_component [ 1 ]<br>
+```-c```/```--principal_component``` [ 1 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip ('1', '2' or 'both').
 
 <sub><sup>
@@ -105,7 +105,30 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 
 ### positional arguments
 
+```PREFIX```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix used for this run in ```winpca pca``` command.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Genomic region. See ```winpca pca``` for region format specifications.
+
 ### optional arguments
+
+```-p```/```--plot_variable``` [ PC1 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot ('PC1', 'PC2' or 'het').
+
+```-m```/```--metadata```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
+
+```-g```/```--groups```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Metadata column for color-grouping. Requires ```-m```/```--metadata```.
+
+```-c```/```--colors```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
+''
+
+```-i```/```--interval```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
+
+```-f```/```--format```      Output plot file format ("HTML", "PDF", "SVG" or "PNG") [default: {config.PLOT_FMT}].
 
 <sub><sup>
 
