@@ -1,4 +1,4 @@
-# Hello I love u!
+# Overview
 
 WinPCA is structured into different methods that can be sequentially executed to run windowed PC analyses, process results and to create interactive plots.
 Methods are invoked by typing ```winpca {method}```. A manual page for each method is available via ```winpca {method} -h```.
