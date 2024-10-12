@@ -11,7 +11,7 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 
 ## positional arguments
 
-<b>&lt;VARIANT FILE&gt;</b><br>
+´´´<b>&lt;VARIANT FILE&gt;</b>´´´<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Relative or absolute path an optionally gzipped (.gz) input file containing variants. Variants may be hard-called genotypes (GT), genotype likelihoods (GL) or phred-scaled genotype likelihoods (PL). GT, GL or PL are supported for VCF or TSV input files, while BEAGLE files are expected to contain GL formatted likelihoods. Please refer to [File Format Specifications](https://github.com/MoritzBlumer/winpca/wiki/File-format-specifications) for more details.
 
 <b>&lt;REGION&gt;</b><br>
