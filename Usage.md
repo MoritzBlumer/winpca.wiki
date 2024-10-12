@@ -9,6 +9,7 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 
 <sub><sup>
 
+# ```winpca pca```
 ## positional arguments
 
 ```VARIANT FILE```<br>
