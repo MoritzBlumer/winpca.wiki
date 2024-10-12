@@ -131,7 +131,8 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 ```-f```/```--format``` [ HTML ]<br>
 Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
 
-<sub><sup>
+<br>
+<br>
 
 # ```winpca genomeplot```
 
@@ -143,6 +144,25 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosomes runs to be included in genome-wide plot.
 
 ```RUN IDs```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX``````RUN ID``` + suffix (e.g. .pc_1.tsv.gz) will be used to load input files from different runs. The sequence of the specified ````RUN ID```s determines plotting order.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ````RUN ID```s determines plotting order.
 
 ### optional arguments
+
+```-p```/```--plot_variable``` [ PC1 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot ('PC1', 'PC2' or 'het').
+
+```-m```/```--metadata```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
+
+```-g```/```--groups```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Metadata column for color-grouping. Requires ```-m```/```--metadata```.
+
+```-c```/```--colors```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
+''
+
+```-i```/```--interval```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
+
+```-f```/```--format``` [ HTML ]<br>
+Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
