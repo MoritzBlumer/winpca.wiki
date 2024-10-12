@@ -128,7 +128,8 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 ```-i```/```--interval```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
 
-```-f```/```--format```      Output plot file format ("HTML", "PDF", "SVG" or "PNG") [default: {config.PLOT_FMT}].
+```-f```/```--format``` [ HTML ]<br>
+Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
 
 <sub><sup>
 
@@ -137,5 +138,11 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
 ### positional arguments
+
+```RUN PREFIX```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosomes runs to be included in genome-wide plot.
+
+```RUN IDs```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```.```RUN IDs```.```suffix```.  , format: e.g. {prefix}.{run_id}.pc_1.tsv.gz. Also used to determine plotting order.
 
 ### optional arguments
