@@ -129,7 +129,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
-Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
 
 <br>
 <br>
