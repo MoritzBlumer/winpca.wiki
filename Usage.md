@@ -26,20 +26,23 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 ```-s```, ```--samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sample IDs to include in the analysis. IDs must be present in the specified. Accepts either a comma-separated list (without white spaces) or a file with one sample ID per line.
 
-```-w```, ```--window_size```[1000000]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp). default: 1000000].
+```-w```, ```--window_size``` [1000000]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp).
 
-```-i```, ```--increment```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Step size in base pairs (bp). [default: 10000].
+```-i```, ```--increment``` [10000]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Step size in base pairs (bp).
 
-```-m```, ```--min_maf``` <br>
+```-m```, ```--min_maf``` [0.01]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Minor allele frequency threshold  to be applied to each window [default: 0.01].
 
-```-p```, ```--polarize```  Sign polarization strategy to be applied across all windows ("auto","guide_samples" or "skip") [default: "auto"].
+```-p```, ```--polarize```  [auto]<br>
+Sign polarization strategy to be applied across all windows ("auto","guide_samples" or "skip").
 
+```-g```, ```--guide_samples```<br>
+One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if "guide_samples" is selected for ```-p```/```--polarize```)
 
-
-
+```-v```, ```--var_format```Variant format ("GT", "GL", "PL") [default: GT]. GL/PL invoke PCAngsd usage.
+ 
 
 # ```winpca polarize```
 
