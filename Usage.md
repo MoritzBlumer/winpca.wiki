@@ -29,10 +29,10 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 ```-w```/```--window_size``` [1000000]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp).
 
-```-i```/```--increment``` [10000]<br>
+```-i```/```--increment``` [ 10000 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Step size in base pairs (bp).
 
-```-m```/```--min_maf``` [0.01]<br>
+```-m```/```--min_maf``` [ 0.01 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Minor allele frequency threshold  to be applied to each window.
 
 ```-p```/```--polarize```  [auto]<br>
