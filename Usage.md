@@ -6,9 +6,8 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 ```winpca pca``` performs the windowed PC analyses on genotype or genotype likelihood data, respectively. When processing genotype likelihoods, core functions from [PCAngsd](https://github.com/Rosemeis/pcangsd) are employed, otherwise [scikit-allel](https://github.com/cggh/scikit-allel) is used for principal component analysis. ```winpca polarize``` attempts to harmonize the signs of the window's PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows and is useful to refine polarization manually. ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots for PC1 or PC2 which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome. ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes.
 
 
+<sub><sup>
 
-<sub><sup>
-<sub><sup>
 
 # ```winpca pca```
 ### positional arguments
@@ -49,7 +48,19 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Number of threads. Multithreading is only used when by PCAngsd, i.e. when providing GL/PL variants.
  
 
+<sub><sup>
+
 # ```winpca polarize```
+```-c```/```--principal_component``` [1]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize ('1', '2' or 'both').
+
+```-p```/```--polarize```  [auto]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('auto' or 'guide_samples').
+
+```-g```/```--guide_samples```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```)
+
+<sub><sup>
 
 # ```winpca flip```
 
