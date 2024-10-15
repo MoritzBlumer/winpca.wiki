@@ -4,7 +4,7 @@ _An example for each input file type is included in ```test_data/input file```._
 <br>
 
 ## VCF
-Please adhere to the latest [official specifications for VCF format](https://samtools.github.io/hts-specs/). The last header line is used to infer sample IDs. Fields 1 and 2 are expected to be chromosome and position. The genotype field is expected to contain GT-formatted genotypes for ```winpca pca```, or GL- or PL-formatted genotype likelihoods for ```winpca pcangsd```. VCF files files may be gzip/bgzip compressed.
+Please adhere to the latest [official specifications for VCF format](https://samtools.github.io/hts-specs/). The last header line is used to infer sample IDs. Fields 1 and 2 are expected to be chromosome and position. The genotype field is expected to contain GT-formatted genotypes for ```winpca pca```, or GL- or PL-formatted genotype likelihoods for ```winpca pcangsd```. VCF files files may be gzip/bgzip compressed. For orientation on how to generate a VCF, consider using our [Snakemake workflow](https://github.com/bef22/alignment_snakemake).
 
 _Example of a VCF file with GT and PL fields:_
 ```
@@ -28,7 +28,7 @@ chr1    87602   .       T       G       1       PASS    .       GT:PL   0/0:0,18
 <br>
 
 ## BEAGLE
-To generate a compatible BEAGLE file, follow the [ANGSD instructions](http://www.popgen.dk/angsd/index.php/Beagle_input).
+To generate a compatible BEAGLE file, follow the [ANGSD instructions](https://www.popgen.dk/angsd/index.php/Genotype_Likelihoods#Output_genotype_likelihoods).
 The first field (marker column) must be formatted accordingly ({chromosome}_{position}), because WinPCA uses {position} to infer chromosomal coordinates. Fields 2 and 3 are ignored and could be filled with dummy data. The remaining fields are genotype likelihoods (GL), three columns per sample. BEAGLE files may be gzip/bgzip compressed.
 
 _Example of a BEAGLE file:_
