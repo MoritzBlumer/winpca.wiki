@@ -107,11 +107,28 @@ optional arguments:
 
 Instead of trying it out for a single chromosome, we will directly produce output for all of them in a loop. We will specify the same prefixes and regions as for the ```winpca pca``` runs, and additionally specify the provided metadata ```anopheles.metadata.tsv``` (```-m```) to determine colors in the output plots. We specify 'species', which is the name of a metadata column, for the ```-g```argument, to prompt the program to color samples by species. Additionally, we specify a HEX code for each species present in the metadata column using option ```-c``` (if not specifying HEX codes, default colors are used). Furthermore, since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. Per default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```).
 ```
+# set colors
+COLORS='colluzzii:4287f5,gambiae:48a14b'
 while IFS= read -r line ; do
   CHROM=$(echo "$line" | cut -f1)
   SIZE=$(echo "$line" | cut -f2)
-  winpca chromplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c colluzzii:4287f5,gambiae:48a14b -i 10 -f PDF,HTML
+  winpca chromplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c $COLORS -i 10
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
 After successful completion, an HTML file should have been created, where each individual is represented by a line, and colors correspond with species. The small panel on top shows the percentage of variance explained by each individual.
+
+
+
+[...]
+
+Let's check out if there are changes in SNP heterozygosity as well – we would expect increased heterozygosity in inversion regions for individuals that are inversion-heterozygous and therefore carry one copy of each divergent haplotype. From our existing data we plot SNP heterozygosity, which is stored per sample in the ```*.hetp.tsv.gz files (= number of heterozygous sites scaled by the total number of variants). Let's plot this for the whole genome using the ```genomeplot``` method and specifying 'het' as plot variable (```-p```) and the same $colors we defined earlier:
+```
+# compile comma-separated list of chromosomes
+CHROMS=$(cut -f1 anopheles | tr '\n' ',' | sed 's/.$//')
+
+# plot genome-wide SNP heterozygosity
+  winpca genomeplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c colluzzii:4287f5,gambiae:48a14b -i 100 -p het
+done < <(cat anopheles.chrom_sizes.tsv)
+```
+
