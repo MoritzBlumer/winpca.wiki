@@ -3,7 +3,9 @@
 WinPCA is structured into different methods that can be sequentially executed to run windowed PC analyses, process results and to create interactive plots.
 Methods are invoked by typing ```winpca {method}```. A manual page for each method is available via ```winpca {method} -h```.
 
-```winpca pca``` performs the windowed PC analyses on genotype or genotype likelihood data, respectively. When processing genotype likelihoods, core functions from [PCAngsd](https://github.com/Rosemeis/pcangsd) are employed, otherwise [scikit-allel](https://github.com/cggh/scikit-allel) is used for principal component analysis. ```winpca polarize``` attempts to harmonize the signs of the window's PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows and is useful to refine polarization manually. ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots for PC1 or PC2 which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome. ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes.
+```winpca pca``` performs the windowed PC analyses on genotype or genotype likelihood data, respectively. When processing genotype likelihoods, core functions from [PCAngsd](https://github.com/Rosemeis/pcangsd) are employed, otherwise [scikit-allel](https://github.com/cggh/scikit-allel) is used for principal component analysis. ```winpca polarize``` attempts to harmonize the signs of the window's PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows and is useful to refine polarization manually. ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots for PC1 or PC2 which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome. ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes. 
+
+See the below sections for a detailed explanation of the command line arguments for each method. The final section describes the WinPCA config file, which allows for some additional adjustments that can't be directly controlled through the command line.
 
 <br>
 <br>
@@ -181,3 +183,60 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
 ```--r```/```--reverse```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reverse plotting order (e.g. when plotting numeric data with --n/--numeric).
+
+<br>
+<br>
+
+# ```config.py```
+
+```modules/config.py``` inside the WinPCA installation directory contains default values and additional parameter settings, that can't be specified via the command line. Please make sure you understand what you are doing when changing default values and settings in the config. The current (2024-10-18) config looks like this:
+```
+'''
+Configuration.
+'''
+
+
+## DEFAULTS
+#  (overridden by CLI arguments, see documentation)
+
+# winpca pca
+VAR_FMT = 'GT'             # variant type (one of 'GT', 'GL', 'PL')
+MIN_MAF = 0.01             # minor allele frequency threshold per window
+W_SIZE = 1000000           # window size in bp
+W_STEP = 10000             # step size in bp
+N_THREADS = 2              # # of threads – only affects PCAngsd
+POL_PC = 'both'            # which PC to polarize (one of '1', '2', 'both')
+
+# winpca polarize
+POL_MODE = 'auto'          # polarization mode ('auto' or 'guide_samples')
+
+# winpca flip
+FLIP_PC = '1'              # which PC to modify (one of '1', '2', 'both')
+
+# chromplot + genomeplot
+PLOT_VAR = 'PC1'           # values to plot (one of 'PC1', 'PC2', 'het')
+PLOT_FMT = 'html'          # output  format (one of 'HTML', 'PDF', 'SVG', 'PNG)
+PLOT_INTERVAL = None       # plot only every nth value (10th if specifying 10)
+
+
+
+## SETTINGS
+#  (these can only be changed here, i.e. no CLI arguments)
+
+# pca
+MIN_VAR_PER_W = 25        # min # of variants per window, otherwise empty output
+SKIP_MONOMORPHIC = True   # skip invariant sites
+VCF_PASS_FILTER = True    # include only sites where FILTER is set to PASS
+GT_MEAN_IMPUTE = True     # mean-impute missing genotypes (check documentation)
+
+# polarize
+N_PREV_WINDOWS = 5        # # of previous windows to consider for polarization
+
+# chromplot
+CHROMPLOT_W = 1200        # plot width in pixels
+CHROMPLOT_H = 400         # plot height in pixels
+
+# genomeplot
+GENOMEPLOT_W = 1200       # plot width in pixels
+GENOMEPLOT_H = 500        # plot height in pixels
+``
