@@ -97,7 +97,9 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 ```-c```/```--principal_component``` [ 1 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip ('1', '2' or 'both').
 
-<sub><sup>
+<br>
+<br>
+
 
 # ```winpca chromplot```
 
