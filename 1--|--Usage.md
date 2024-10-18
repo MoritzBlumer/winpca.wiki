@@ -242,6 +242,7 @@ GENOMEPLOT_H = 500        # plot height in pixels
 ```
 
 While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
+
 ```MIN_VAR_PER_W``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants that must remain in a window to perform a PCA. If less than the specified number of variants remain after filtering (e.g. ```min_maf``` filter), no PCA is performed, and missing data placeholders are instead filled in. For GT data, >25 variable sites usually provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further. For genotype likelihoods (GL, PL) this threshold is usually irrelevant, since GLs/PLs are typically filtered much less stringently.
 
