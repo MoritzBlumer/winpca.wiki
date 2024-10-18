@@ -189,7 +189,7 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
 # ```config.py```
 
-[Changing the config is not required for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and additional parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2024-10-18) config looks like this:
+[Changing the config is not necessary for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and additional parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2024-10-18) config looks like this:
 ```
 '''
 Configuration.
