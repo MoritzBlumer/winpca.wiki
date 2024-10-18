@@ -1,6 +1,6 @@
-# WinPCA run using called genotypes from a VCF file (```winpca pca```)
+# Chromosomal inversions in mosquito genomes
 
-Below is an example of a typical WinPCA run. We will be using VCF of XX _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
+Below is an example of a typical WinPCA run. We will be using a VCF of XX _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
 
 First, navigate to the WinPCA tutorial subdirectory, which contains the VCF.
 ```
