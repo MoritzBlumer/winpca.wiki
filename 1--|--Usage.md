@@ -131,6 +131,12 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 ```-f```/```--format``` [ HTML ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
 
+```--n```/```--numeric```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag when specifying numeric data as group (-g/--groups). This will prompt a continuous color scale from smallest values (blue) to largest values (yellow).
+
+```--r```/```--reverse```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reverse plotting order (e.g. when plotting numeric data with --n/--numeric).
+
 <br>
 <br>
 
@@ -166,3 +172,9 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
 ```-f```/```--format``` [ HTML ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
+
+```--n```/```--numeric```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag when specifying numeric data as group (-g/--groups). This will prompt a continuous color scale from smallest values (blue) to largest values (yellow).
+
+```--r```/```--reverse```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reverse plotting order (e.g. when plotting numeric data with --n/--numeric).
