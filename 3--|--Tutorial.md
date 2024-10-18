@@ -30,23 +30,43 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -s, --samples     Comma-separated list of samples to include or file with one' ' sample per line.
+  -s, --samples         Comma-separated list of samples to include or file with one' ' sample per line.
   -w, --window_size 
                         Window size in base pairs (bp) [default: 1000000].
-  -i, --increment   Step size in base pairs (bp). [default: 10000].
-  -m, --min_maf     Minor allele frequency threshold [default: 0.01].
-  -p, --polarize    Sign polarization strategy ("auto", "guide_samples" or "skip") [default: "auto"].
+  -i, --increment       Step size in base pairs (bp). [default: 10000].
+  -m, --min_maf         Minor allele frequency threshold [default: 0.01].
+  -p, --polarize        Sign polarization strategy ("auto", "guide_samples" or "skip") [default: "auto"].
   -g, --guide_samples 
                         Applies only if "guide_samples" is selected for -p/--polarize: One or more (-> comma-separated list) samples to guide PC sign polarization.
-  -v, --var_format  Variant format ("GT", "GL", "PL") [default: GT]. GL/PL invoke PCAngsd usage.
-  -t, --threads     Number of threads [default: 2]. Multithreading is only used when invoking PCAngsd, i.e. when inputting GL/PL variants.
+  -v, --var_format      Variant format ("GT", "GL", "PL") [default: GT]. GL/PL invoke PCAngsd usage.
+  -t, --threads         Number of threads [default: 2]. Multithreading is only used when invoking PCAngsd, i.e. when inputting GL/PL variants.
 ```
 
-
-
+We must specify at least the path to the variant file, the region and a prefix for the output files. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w```and ``-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
 For chromosome 2L of size [... fill in ... ], this could be achieved by the following prompt: 
 ```
 CHROM=2L
 SIZE=[ ... fill in ... ]
-winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM -w 500000 -1 50000
+winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM
+```
+
+To achieve the same for all five chromosomes, we can do this in a loop, parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv```:
+```
+while IFS= read -r line ; do
+  CHROM=$(echo "$line" | cut -f1)
+  SIZE=$(echo "$line" | cut -f2)
+  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM" 
+done < <(cat anopheles.chrom_sizes.tsv)
+```
+
+
+
+while IFS= read -r line ; do
+  CHROM=$(echo "$line" | cut -f1)
+  SIZE=$(echo "$line" | cut -f2)
+  slurmer \
+    "winpca chromplot anopheles.vcf.gz ${CHROM}:1-${SIZE} -g stem_color --n -m datasets/303_quinoa/quinoa.metadata.tsv -i 5 -f PDF,HTML" \
+    chromplot_303_quinoa_${chrom} 01:00:00 3 1 1 icelake-himem
+done < <(cat datasets/303_quinoa/quinoa.chrom_sizes.tsv)
+
 ```
