@@ -110,6 +110,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 ```PREFIX```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix used for this run in ```winpca pca``` command.
 
+```REGION```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Genomic region. See ```winpca pca``` for region format specifications.
 
 ### optional arguments
