@@ -105,7 +105,7 @@ optional arguments:
   --r, --reverse        Set flag to reverse the plotting order of specified group (-g/--groups).
 ```
 
-Instead of trying it out for a single chromosome, we will directly produce output for all of them in a loop. We will specify the same prefixes and regions as for the ```winpca pca``` runs, and additionally specify the provided metadata ```anopheles.metadata.tsv``` (```-m```) to determine colors in the output plots. We specify 'species', which is the name of a metadata column, for the ```-g```argument, to prompt the program to color samples by species. Additionally, we specify a HEX code for each species present in the metadata column using option ```-c``` (if not specifying HEX codes, default colors are used). Furthermore, since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size and specify both PDF and HTML as output.
+Instead of trying it out for a single chromosome, we will directly produce output for all of them in a loop. We will specify the same prefixes and regions as for the ```winpca pca``` runs, and additionally specify the provided metadata ```anopheles.metadata.tsv``` (```-m```) to determine colors in the output plots. We specify 'species', which is the name of a metadata column, for the ```-g```argument, to prompt the program to color samples by species. Additionally, we specify a HEX code for each species present in the metadata column using option ```-c``` (if not specifying HEX codes, default colors are used). Furthermore, since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. Per default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```).
 ```
 while IFS= read -r line ; do
   CHROM=$(echo "$line" | cut -f1)
@@ -114,3 +114,4 @@ while IFS= read -r line ; do
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
+After successful completion, an HTML file should have been created, where each individual is represented by a line, and colors correspond with species. The small panel on top shows the percentage of variance explained by each individual.
