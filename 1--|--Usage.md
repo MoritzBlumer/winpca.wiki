@@ -249,13 +249,15 @@ While the parameters in the DEFAULTS section are all command line options and ex
 ```SKIP_MONOMORPHIC```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; It is generally recommended to exclude monomorphic/invariant sites from PCA. Set SKIP_MONOMORPHIC to ```False``` to disable invariant sites being removed before PCA.
 
-```VCF_PASS_FILTER ```<br>
+```VCF_PASS_FILTER```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour.
 
-```GT_MEAN_IMPUTE ```<br>
+```GT_MEAN_IMPUTE```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects the handling of missing data with hard called genotype (GT) input. The default behaviour is to impute missing calls with the mean of the non-missing genotypes for the respective site. If four samples A, B, C and D had GT calls ```0/0```, ```0/1```, ```1/1``` and ```./.``` for a given site, these would encode for _homozygous ancestral_, _heterozygous_, _homozygous derived_ and _missing_, respectively. Internally (and in a TSV GT input file) they would be represented as ```0``` (_homozygous ancestral_), ```1``` (_heterozygous_), ```2``` (_homozygous derived_) and ```-1```(_missing_). Since PCA algorithms do not handle missing data well, any site/variant with at least one missing GT call (encoded as './.' or '-1') would be removed from a window if GT_MEAN_IMPUTE is set to ```False```. This has the advantage that only high quality variant calls are processed, and would be the preferred option in an ideal world. However, missing data is usually present even in high quality datasets, and with a growing number of samples, ever more sites will have at least a single sample with a missing call. Ultimately, this will often cause the majority of sites to be effectively removed from the analysis, even if 99% of individuals have high quality calls for these sites. For this reason, the default behaviour (GT_MEAN_IMPUTE = ```True```) is to mean-impute missing genotype calls on the fly to prevent losing most of the information. Mean imputation is one of the simplest genotype imputation strategies and has limitations. In the above example, the mean of the non-missing calls (0 + 1 + 2)/3 = 1 would be filled in for the missing call. This allows to include variants despite missing genotype calls, but will cause samples with high missingness to be potentially misrepresented in the output. While mean imputation is a workaround and can produce acceptable results, we recommend to either impute high missingness datasets with a more sophisticated approach (e.g. with [Eagle2](https://alkesgroup.broadinstitute.org/Eagle/#x1-130004)) prior to running WinPCA, or to input genotype likelihoods (GL/PL, ```winpca pca``` option ```-v/--var_format```) to entirely circumvent the issue of missing variant calls.
 
+```N_PREV_WINDOWS```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the auto polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. N_PREV_WINDOWS determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
 
-
-, these would be converted to 0, 0, NA, 2, representing ancestral, heterozygous, missing
+```CHROMPLOT_W```, ```CHROMPLOT_H```, ```GENOMEPLOT_W ```, ```GENOMEPLOT_H```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Define the plot dimensions of the output (unit: pixels). For vectorized output (PDF, SVG) and HTML this can be used to alter the aspect ration and to control relative font size.
 
