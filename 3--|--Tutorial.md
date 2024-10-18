@@ -17,24 +17,4 @@ zcat anopheles.vcf.gz | head -n 50 | less -S
 ```
 We can learn about the reference chromosomes and their lengths contained in this file and about the variant formats. Both genotype calls (GT) and phred-scaled genotype likelihoods (PL) are present. Let's use GTs for now, but check out [...fill in...] to learn how to use WinPCA with PLs.
 <br>
-
-
-
-
-
-
-# WinPCA run using genotype likelihoods from a BEAGLE file (```winpca pcangsd```)
-
-
-
-# Re-polarizing PC data using guide samples (```winpca polarize```)
-
-
-
-# Harmonizing PC polarization within and between chromosomes (```winpca flip```)
-
-
-# Creating interactive plots of PC1, PC2 and SNP heterozygosity (per chromosome)
-
-
-# Creating a genome-wide interactive plot of PC1
+The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig).
