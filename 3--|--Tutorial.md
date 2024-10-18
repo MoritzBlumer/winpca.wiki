@@ -53,18 +53,64 @@ To achieve the same for all five chromosomes, we can do this in a loop, parsing 
 while IFS= read -r line ; do
   CHROM=$(echo "$line" | cut -f1)
   SIZE=$(echo "$line" | cut -f2)
-  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM" 
+  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
+Once all runs have completed without error, the following files should be present for in the directory (```ls -1```). Have a look at the [output file format specifications](https://github.com/MoritzBlumer/winpca/wiki/2--%7C--File-format-specifications#output-files) for details.
+```
+2L.hetp.tsv.gz
+2L.pc_1.tsv.gz
+2L.pc_2.tsv.gz
+2L.stat.tsv.gz
+2R.hetp.tsv.gz
+2R.pc_1.tsv.gz
+2R.pc_2.tsv.gz
+2R.stat.tsv.gz
+3L.hetp.tsv.gz
+3L.pc_1.tsv.gz
+3L.pc_2.tsv.gz
+3L.stat.tsv.gz
+3R.hetp.tsv.gz
+3R.pc_1.tsv.gz
+3R.pc_2.tsv.gz
+3R.stat.tsv.gz
+anopheles.chrom_sizes.tsv
+anopheles.metadata.tsv
+anopheles.vcf.gz
+X.hetp.tsv.gz
+X.pc_1.tsv.gz
+X.pc_2.tsv.gz
+X.stat.tsv.gz
+```
 
+In the next step, we want to have a first look at the data by plotting them chromosome-wise. Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
+```
+usage: winpca chromplot [-h] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r] <PREFIX> <REGION>
 
+positional arguments:
+  <PREFIX>              Prefix for this run, i.e. prefix for all results generated in this WinPCA analysis.
+  <REGION>              Genomic region in format "chrom:start-end".
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p, --plot_variable 
+                        Specify which values to plot ("PC1", "PC2" or "het") [default: PC1].
+  -m, --metadata        Path to metadata TSV where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
+  -g, --groups          Metadata column for color-grouping. Requires -m/--metadata.
+  -c, --colors          HEX codes (drop "#") for color groups. Check documentation for formatting instructions. Requires -g/--groups.
+  -i, --interval        If set, only plot values for every nth window (10 --> 10th) [default: no interval].
+  -f, --format          Output plot file format ("HTML", "PDF", "SVG" or "PNG") [default: {config.PLOT_FMT}].
+  --n, --numeric        Set flag to apply a continuous color scale (requires numerical data).
+  --r, --reverse        Set flag to reverse the plotting order of specified group (-g/--groups).
+```
+
+Instead of trying it out for a single chromosome, we will directly produce output for all of them in a loop. We will specify the same prefixes and regions as for the ```winpca pca``` runs, and additionally specify the provided metadata ```anopheles.metadata.tsv``` (```-m```) to determine colors in the output plots. We specify 'species', which is the name of a metadata column, for the ```-g```argument, to prompt the program to color samples by species. Additionally, we specify a HEX code for each species present in the metadata column using option ```-c``` (if not specifying HEX codes, default colors are used). Furthermore, since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size and specify both PDF and HTML as output.
+```
 while IFS= read -r line ; do
   CHROM=$(echo "$line" | cut -f1)
   SIZE=$(echo "$line" | cut -f2)
-  slurmer \
-    "winpca chromplot anopheles.vcf.gz ${CHROM}:1-${SIZE} -g stem_color --n -m datasets/303_quinoa/quinoa.metadata.tsv -i 5 -f PDF,HTML" \
-    chromplot_303_quinoa_${chrom} 01:00:00 3 1 1 icelake-himem
-done < <(cat datasets/303_quinoa/quinoa.chrom_sizes.tsv)
-
+  winpca chromplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c colluzzii:4287f5,gambiae:48a14b -i 10 -f PDF,HTML
+done < <(cat anopheles.chrom_sizes.tsv)
 ```
+
