@@ -243,6 +243,17 @@ GENOMEPLOT_H = 500        # plot height in pixels
 
 While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
 
-```MIN_VAR_PER_W``` <br>
+```MIN_VAR_PER_W```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants that must remain in a window to perform a PCA. If less than the specified number of variants remain after filtering (e.g. ```min_maf``` filter), no PCA is performed, and missing data placeholders are instead filled in. For GT data, >25 variable sites usually provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further. For genotype likelihoods (GL, PL) this threshold is usually irrelevant, since GLs/PLs are typically filtered much less stringently.
+
+```SKIP_MONOMORPHIC```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ignore monomorphic/invariant sites among the included samples. This is generally recommended for PCA. Set SKIP_MONOMORPHIC to False to disable invariant sites being removed before from PCA.
+
+```VCF_PASS_FILTER ```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to False to disable this behaviour.
+
+```GT_MEAN_IMPUTE ```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects the handling of missing data with hard called genotype (GT) input. The default behaviour is to impute missing calls with the mean of the non-missing genotypes for the respective site, similar to genotype dosages. If four samples A, B, C and D had GT calls ```0/0```, ```0/1```, ```1/1``` and ```./.``` for a given site, these would encode _homozygous ancestral_, _heterozygous_, _homozygous derived_ and _missing_, respectively. Internally (or in a TSV GT input file) these would be encoded as ```0``` (_homozygous ancestral_), ```1``` (_heterozygous_), ```2``` (_homozygous derived_) and ```-1```(_missing_).  
+
+, these would be converted to 0, 0, NA, 2, representing ancestral, heterozygous, missing
 
