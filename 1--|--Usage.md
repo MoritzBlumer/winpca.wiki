@@ -239,7 +239,7 @@ CHROMPLOT_H = 400         # plot height in pixels
 # genomeplot
 GENOMEPLOT_W = 1200       # plot width in pixels
 GENOMEPLOT_H = 500        # plot height in pixels
-``
+```
 
 While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
 ```MIN_VAR_PER_W``` <br>
