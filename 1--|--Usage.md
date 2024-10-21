@@ -243,11 +243,14 @@ GENOMEPLOT_H = 500        # plot height in pixels
 
 While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
 
-```MIN_VAR_PER_W```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >25 variable sites usually provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further. For genotype likelihoods (GL, PL) this threshold is usually irrelevant, since GLs/PLs are typically filtered much less stringently.
+```GT_MIN_VAR_PER_W```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >25 variable sites usually provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further.
+
+```GL_PL_MIN_VAR_PER_W```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Like GT_MIN_VAR_PER_W, but a slightly more stringent threshold for PCAs on genotype likelihood input data (GL, PL).
 
 ```SKIP_MONOMORPHIC```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; It is generally recommended to exclude monomorphic/invariant sites from PCA. Set SKIP_MONOMORPHIC to ```False``` to disable invariant sites being removed before PCA.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects hard-called genotype (GT) input data. It is generally recommended to exclude monomorphic/invariant sites from PCA. Set SKIP_MONOMORPHIC to ```False``` to disable invariant sites being removed before PCA.
 
 ```VCF_PASS_FILTER```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour.
