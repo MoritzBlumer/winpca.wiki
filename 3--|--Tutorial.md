@@ -175,13 +175,15 @@ Having fixed the polarization, let's finally generate a PC1 plot of all chromoso
 We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
 
 ```
-# set colors
-COLORS='UGgam:FB8C00,BFgam:607D8B,GNgam:4DB6AC,GHgam:1E88E5'
+# set custom colors and plotting order
+COLORS='UGgam:5698f5,BFgam:fc8d05,GNgam:5db064,GHgam:c7342a'
 
 # genomeplot
 CHROMS='2L,2R,3L,3R,X'
 winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PDF,HTML -c $COLORS 
 
 ```
+
+The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ```genomeplot.pc_1.pdf```:
 
 <img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
