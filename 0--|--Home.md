@@ -1,6 +1,6 @@
 # Welcome to the WinPCA wiki.
 
-##Here you will find a detailed documentation, file format specifications, use cases and a tutorial.
+## Here you will find a detailed documentation, file format specifications, use cases and a tutorial.
 <br>
 <br>
 ![cichlids](https://github.com/user-attachments/assets/3376bbca-f49b-477e-bfb7-f6bbb6a6efee)
