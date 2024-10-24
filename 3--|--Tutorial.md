@@ -6,7 +6,6 @@ To get started, clone and enter the tutorial repository.
 ```
 git clone https://github.com/MoritzBlumer/winpca_tutorial
 cd winpca_tutorial
-
 ```
 
 There should be three files (type ```ls -1```): the variant file (VCF), a metadata file and a file containing chromosome names and sizes:
