@@ -1,15 +1,15 @@
 # Chromosomal inversions in _Anopheles gambiae_
 
-Below is an example of a typical WinPCA run. We will be using a VCF of XX _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
+Below is an example of a typical WinPCA run. We will be using a simplified and subsampled VCF of 256 _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
 
-First, clone the tutorial repository, which contains the VCF and a few additional files and enter the directory.
+To get started, clone and enter the tutorial repository.
 ```
 git clone [...]
 cd winpca_tutorial
 
 ```
 
-There should be three files (```ls -1```), the variant file (VCF), a metadata file and a file containing the chromosome names and sizes:
+There should be three files (type ```ls -1```): the variant file (VCF), a metadata file and a file containing chromosome names and sizes:
 ```
 anopheles.chrom_sizes.tsv
 anopheles.metadata.tsv
@@ -44,6 +44,7 @@ Lets inspect the VCF file first by typing ```zcat anopheles.vcf.gz | less -S```:
 Have a look at the [VCF format specifications](https://samtools.github.io/hts-specs/VCFv4.2.pdf). From the header, we can learn about the reference chromosomes and their lengths contained in this file and about the variant encoding. Both genotype calls (GT) and phred-scaled genotype likelihoods (PL) are included. We will use hard-called genotypes in this tutorial, but will briefly describe how PLs could be used instead. The first ten data lines are shown above (and for space reasons only four genotype fields are displayed here). Only _PASS sites_ that have passed all quality filters are present. The format field again tells us that for each variant both GT and PL are included. For example, at the first included position (```2L:160999```) sample ```AB0085-C``` has a homozygous call (```1/1```) for the alternative allele ```T```. The phred-scaled corresponding genotype likelihoods are ```1126,87,0```.
 
 <br>
+
 The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig). Let's first have a look at the help text by typing ```winpca pca -h```:
 ```
 usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t] <VARIANT_FILE> <REGION> <PREFIX>
