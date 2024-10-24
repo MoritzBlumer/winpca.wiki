@@ -1,4 +1,4 @@
-# Chromosomal inversions in mosquito genomes
+# Chromosomal inversions in _Anopheles gambiae_
 
 Below is an example of a typical WinPCA run. We will be using a VCF of XX _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
 
