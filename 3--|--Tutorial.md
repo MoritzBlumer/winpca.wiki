@@ -148,17 +148,40 @@ done < <(cat anopheles.chrom_sizes.tsv)
 
 Once all runs have completed without error, make sure that all expected all output files are present (```ls -1```). 
 
-
-
-[...]
-
-Let's check out if there are changes in SNP heterozygosity as well – we would expect increased heterozygosity in inversion regions for individuals that are inversion-heterozygous and therefore carry one copy of each divergent haplotype. From our existing data we plot SNP heterozygosity, which is stored per sample in the ```*.hetp.tsv.gz files (= number of heterozygous sites scaled by the total number of variants). Let's plot this for the whole genome using the ```genomeplot``` method and specifying 'het' as plot variable (```-p```) and the same $colors we defined earlier:
+While browsing the new output files, you may realize that the auto-polarization wasn't 100% effective, and a few regions, e.g. 44450000-59900000 and the entire chromosome 3L should be flipped. When browsing at higher resolution, a few smaller regions will come up. These can be fixed using the ```winpca flip```command. Let's look at the help menu first (```-h```):
 ```
-# compile comma-separated list of chromosomes
-CHROMS=$(cut -f1 anopheles | tr '\n' ',' | sed 's/.$//')
+usage: winpca flip [-h] [-w] [--r] [-c] <PREFIX>
 
-# plot genome-wide SNP heterozygosity
-  winpca genomeplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c coluzzii:4287f5,gambiae:48a14b -i 100 -p het
-done < <(cat anopheles.chrom_sizes.tsv)
+positional arguments:
+  <PREFIX>              Prefix for this run, i.e. prefix for all results generated in this WinPCA analysis.
+
+options:
+  -h, --help        show this help message and exit
+  -w, --windows     Comma-separated list of positions (e.g. 100000) or regions (100000-250000) to flip or file with one position/region per line.
+  --r, --reflect    Set flag to reflect the entire chromosome, i.e. to flip all windows. --r/--reflect is applied independently from -w/--windows and both can be combined.
+  -c, --principal_component 
+                    Specify which PC to flip ("1", "2" or "both") [default: 1].
+
+```
+Again, we must provide the ```PREFIX``` to identify different runs, then we can use ```-w``` and ```--r``` to flip specific windows or entire chromosomes.
+
+```
+winpca flip 2R -w 44450000-59900000
+winpca flip 3R --r
+winpca flip X -w 1400000,4150000-4300000,5600000-8150000,20400000-21100000,21250000-23800000
 ```
 
+Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN IDs```. 
+We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
+
+```
+# set colors
+COLORS='UGgam:FB8C00,BFgam:607D8B,GNgam:4DB6AC,GHgam:1E88E5'
+
+# genomeplot
+CHROMS='2L,2R,3L,3R,X'
+winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PDF,HTML -c $COLORS 
+
+```
+
+<img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
