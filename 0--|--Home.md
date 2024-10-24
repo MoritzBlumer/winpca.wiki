@@ -6,4 +6,4 @@ Browse the [documentation](https://github.com/MoritzBlumer/winpca/wiki/1--%7C--U
 <br>
 
 ![cichlids](https://github.com/user-attachments/assets/3376bbca-f49b-477e-bfb7-f6bbb6a6efee)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Example of a WinPCA analysis: Chromosome-scale inversions in benthic Malawi cichlids (from our recent [preprint](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Example of a WinPCA analysis: Chromosome-scale inversions in benthic Malawi cichlids (from our recent [preprint](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract))
