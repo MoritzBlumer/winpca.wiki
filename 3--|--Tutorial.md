@@ -62,8 +62,7 @@ optional arguments:
   -i, --increment       Step size in base pairs (bp). [default: 10000].
   -m, --min_maf         Minor allele frequency threshold [default: 0.01].
   -p, --polarize        Sign polarization strategy ("auto", "guide_samples" or "skip") [default: "auto"].
-  -g, --guide_samples 
-                        Applies only if "guide_samples" is selected for -p/--polarize: One or more (-> comma-separated list) samples to guide PC sign polarization.
+  -g, --guide_samples   Applies only if "guide_samples" is selected for -p/--polarize: One or more (-> comma-separated list) samples to guide PC sign polarization.
   -v, --var_format      Variant format ("GT", "GL", "PL") [default: GT]. GL/PL invoke PCAngsd usage.
   -t, --threads         Number of threads [default: 2]. Multithreading is only used when invoking PCAngsd, i.e. when inputting GL/PL variants.
 ```
