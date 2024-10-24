@@ -68,50 +68,23 @@ optional arguments:
 ```
 
 We must specify at least the path to the variant file, the region and a prefix for the output files. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w``` and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
-For chromosome 2L of size [... fill in ... ], this could be achieved by the following prompt: 
+For chromosome 2L of size 49,364,325 bp, this can be achieved by the following prompt: 
 ```
-CHROM=2L
-SIZE=[ ... fill in ... ]
-winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM
+winpca pca anopheles.vcf.gz 2L:1-49364325 2L
 ```
 
-To achieve the same for all five chromosomes, we can do this in a loop, parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv```:
-```
-while IFS= read -r line ; do
-  CHROM=$(echo "$line" | cut -f1)
-  SIZE=$(echo "$line" | cut -f2)
-  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} $CHROM
-done < <(cat anopheles.chrom_sizes.tsv)
-```
-
-Once all runs have completed without error, the following files should be present for in the directory (```ls -1```). Have a look at the [output file format specifications](https://github.com/MoritzBlumer/winpca/wiki/2--%7C--File-format-specifications#output-files) for details.
+This will generate four additional files (```ls -1```); Have a look at the [output file format specifications](https://github.com/MoritzBlumer/winpca/wiki/2--%7C--File-format-specifications#output-files) where they are explained in detail.
 ```
 2L.hetp.tsv.gz
 2L.pc_1.tsv.gz
 2L.pc_2.tsv.gz
 2L.stat.tsv.gz
-2R.hetp.tsv.gz
-2R.pc_1.tsv.gz
-2R.pc_2.tsv.gz
-2R.stat.tsv.gz
-3L.hetp.tsv.gz
-3L.pc_1.tsv.gz
-3L.pc_2.tsv.gz
-3L.stat.tsv.gz
-3R.hetp.tsv.gz
-3R.pc_1.tsv.gz
-3R.pc_2.tsv.gz
-3R.stat.tsv.gz
 anopheles.chrom_sizes.tsv
 anopheles.metadata.tsv
 anopheles.vcf.gz
-X.hetp.tsv.gz
-X.pc_1.tsv.gz
-X.pc_2.tsv.gz
-X.stat.tsv.gz
 ```
 
-In the next step, we want to have a first look at the data by plotting them chromosome-wise. Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
+Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values.Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
 ```
 usage: winpca chromplot [-h] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r] <PREFIX> <REGION>
 
@@ -132,18 +105,40 @@ optional arguments:
   --r, --reverse        Set flag to reverse the plotting order of specified group (-g/--groups).
 ```
 
-Instead of trying it out for a single chromosome, we will directly produce output for all of them in a loop. We will specify the same prefixes and regions as for the ```winpca pca``` runs, and additionally specify the provided metadata ```anopheles.metadata.tsv``` (```-m```) to determine colors in the output plots. We specify 'species', which is the name of a metadata column, for the ```-g```argument, to prompt the program to color samples by species. Additionally, we specify a HEX code for each species present in the metadata column using option ```-c``` (if not specifying HEX codes, default colors are used). Furthermore, since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. Per default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```).
+To color individuals by population in the output plot, we will use the supplied metadata file, let's first check it out by typing ```head anopheles.metadata.tsv```:
 ```
-# set colors
-COLORS='coluzzii:4287f5,gambiae:48a14b'
-while IFS= read -r line ; do
-  CHROM=$(echo "$line" | cut -f1)
-  SIZE=$(echo "$line" | cut -f2)
-  winpca chromplot $CHROM" ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g species -c $COLORS -i 10
+sample_id       population      country location        sex     LATN    LONE    coverage
+AB0103-C        BFgam   Burkina Faso    Bana    F       11.233  -4.472  31.85
+AB0104-C        BFgam   Burkina Faso    Bana    F       11.233  -4.472  33.23
+AB0211-C        BFgam   Burkina Faso    Bana    F       11.233  -4.472  35.06
+AB0117-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  24.3
+AB0118-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  34.57
+AB0119-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  26.69
+AB0126-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  22.76
+AB0127-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  30.3
+AB0128-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  30.44
+```
+We will provide the metadata file through ```-m``` and specify the 'population' column, for ```-g```. Since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. Per default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```). Let's create a plot for chromosome 2L, specifying the ```PREFIX``` '2L' that we used in the ```winpca pca``` run to help the ```chromplot```module locate the input files. We furthermore specify the same ```REGION``` again.
+```
+winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
+```
+
+After successful completion, an HTML file should have been created (```2L.pc_1.html```), where each individual is represented by a line, and colors correspond with species. The small panel on top shows the percentage of variance explained by each individual. Let's open it in a web browser and have a look: 
+<img width="1527" alt="image" src="https://github.com/user-attachments/assets/e7aace16-ac14-4ec2-bcb6-d54c28629ae4">
+
+
+
+
+To achieve the same for all five chromosomes, we can do this in a loop, parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv``` file:
+```
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  SIZE=$(echo "$LINE" | cut -f2)
+  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} ${CHROM}
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
-After successful completion, an HTML file should have been created, where each individual is represented by a line, and colors correspond with species. The small panel on top shows the percentage of variance explained by each individual.
+Once all runs have completed without error, make sure that the expected four output files are present for each chromosome (```ls -1```).  
 
 
 
