@@ -1,6 +1,6 @@
 # Chromosomal inversions in _Anopheles gambiae_
 
-Below is an example of a typical WinPCA run. We will be using a simplified and subsampled VCF of 256 _Anopheles gambiae_ individuals, derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
+Below is an example of a typical WinPCA run. We will be using a simplified and subsampled VCF of 256 _Anopheles gambiae_ individuals, all data is derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
 
 To get started, clone and enter the tutorial repository.
 ```
@@ -125,7 +125,7 @@ winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
 
 After successful completion, an HTML file should have been created (```2L.pc_1.html```). Let's open it in a web browser and have a look: 
 <img width="1755" alt="image" src="https://github.com/user-attachments/assets/4a0ed345-df12-42c1-8f7f-60000d8e53ff">
-Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by each individual. We can see what looks like a polymorphic inversion at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sorting into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
+Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by each individual. We can see what looks like a polymorphic [inversion](https://www.tandfonline.com/doi/pdf/10.1080/11250008509440343) at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sorting into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
 
 Let's have a look at the rate of heterozygosity along the genome next, which has already been calculated. We only need to adjusting the plotting prompt by specifying 'het' for the ```-p```argument:
 
