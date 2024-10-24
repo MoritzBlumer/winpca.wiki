@@ -123,22 +123,31 @@ We will provide the metadata file through ```-m``` and specify the 'population' 
 winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
 ```
 
-After successful completion, an HTML file should have been created (```2L.pc_1.html```), where each individual is represented by a line, and colors correspond with species. The small panel on top shows the percentage of variance explained by each individual. Let's open it in a web browser and have a look: 
+After successful completion, an HTML file should have been created (```2L.pc_1.html```). Let's open it in a web browser and have a look: 
 <img width="1527" alt="image" src="https://github.com/user-attachments/assets/e7aace16-ac14-4ec2-bcb6-d54c28629ae4">
 
+Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by each individual. We can see what looks like a polymorphic inversion at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sorting into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
 
+Let's have a look at the rate of heterozygosity along the genome next, which has already been calculated. We only need to adjusting the plotting prompt by specifying 'het' for the ```-p```argument:
 
+```
+winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10 -p het
+```
+<img width="1175" alt="image" src="https://github.com/user-attachments/assets/d13ab293-d55d-474f-8b11-45fabf9dba29">
 
-To achieve the same for all five chromosomes, we can do this in a loop, parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv``` file:
+This time, we can see two bands in the inversion region – this time the individuals heterozygous for the two inversion haplotypes (i.e. the ones from the central band in the PC1 plot) are forming the top band. Since they combine two divergent haplotypes in the inversion region they carry more heterozygous sites! You can spot check this for a few samples IDs using the hover display in both plots.
+
+Let's now move on and run windowed PCAs and generate plots for all five chromosomes. We can do this in a loop by parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv``` file. This time we will plot every 5th window (```-i```) for a slightly higher resolution. This will overwrite our previous ```2L.pc_1.html``` file.
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
   winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} ${CHROM}
+  winpca chromplot ${CHROM} ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g population -i 5
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
-Once all runs have completed without error, make sure that the expected four output files are present for each chromosome (```ls -1```).  
+Once all runs have completed without error, make sure that all expected all output files are present (```ls -1```). 
 
 
 
