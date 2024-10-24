@@ -68,7 +68,7 @@ optional arguments:
   -t, --threads         Number of threads [default: 2]. Multithreading is only used when invoking PCAngsd, i.e. when inputting GL/PL variants.
 ```
 
-We must specify at least the path to the variant file, the region and a prefix for the output files. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w```and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
+We must specify at least the path to the variant file, the region and a prefix for the output files. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w``` and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
 For chromosome 2L of size [... fill in ... ], this could be achieved by the following prompt: 
 ```
 CHROM=2L
