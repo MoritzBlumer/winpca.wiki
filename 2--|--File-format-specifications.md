@@ -77,10 +77,9 @@ chr1    87362   0       18      166     0       27      255     0       27      
 chr1    87602   0       18      174     0       39      255     0       75      255
 [...]
 ```
-
 <br>
 
-# Metadata file (optional)
+## Metadata file (optional)
 A metadata file may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have a single header line with column names, and the first column must contain the same sample IDs used in the variant file. All information contained in the metadata file will be included as hover display items in HTML output plots. Thus, it may be in the interest of the user to limit metadata fields to relevant information to avoid overloading the hover display box (i.e. don't include long file paths). When specifying a metadata column name as group ```-g``` with one of the plotting functions, samples will be grouped by their value in that column and groups will share the same color in the output plot (color and plotting order can be controlled with ```-c```).
 A metadata file for the three samples in the above exemplary variant files could look like this:
 ```
