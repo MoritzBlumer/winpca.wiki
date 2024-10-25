@@ -133,9 +133,9 @@ pos       w_idx  n_var  pc_1_ve  pc_2_ve
 
 <br>
 
-# Genomeplot
+# Output plots
 
-Below are examples of chromosome (```winpca chromplot```) and genome-wide (```winpca genomeplot```) output plots. Check out the tutorial to learn how to make them from scratch.
+Below are examples of chromosome (```winpca chromplot```) and genome-wide (```winpca genomeplot```) output plots. Supported export formats are HTML (interactive), PDF, SVG and PNG. Check out the tutorial to learn how to make them from scratch.
 
 PC1 of 256 _Anopheles gambiae_ along chromosome 2L:
 <img width="1462" alt="image" src="https://github.com/user-attachments/assets/8acf163c-bc0c-4374-8867-11bdb78448ed">
