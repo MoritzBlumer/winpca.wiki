@@ -130,3 +130,19 @@ pos       w_idx  n_var  pc_1_ve  pc_2_ve
 1200000   7      63     33.1     23.02
 [...]
 ```
+
+<br>
+
+# Genomeplot
+
+Below are examples of chromosome (```winpca chromplot```) and genome-wide (```winpca genomeplot```) output plots. Check out the tutorial to learn how to make them from scratch.
+
+PC1 of 256 _Anopheles gambiae_ along chromosome 2L:
+<img width="1462" alt="image" src="https://github.com/user-attachments/assets/8acf163c-bc0c-4374-8867-11bdb78448ed">
+
+
+SNP heterozygosity of the same chromosome:
+<img width="1175" alt="image" src="https://github.com/user-attachments/assets/d13ab293-d55d-474f-8b11-45fabf9dba29">
+
+PC1 values across all five chromosomes:
+<img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
