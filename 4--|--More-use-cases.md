@@ -13,7 +13,7 @@ wget -O aux [**LINK**]
 ```
 
 ## 4.1 &nbsp;| &nbsp; 2,504 humans 
-### Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))
+**Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))**
 
 Requirement: [bcftools](https://github.com/samtools/bcftools)
 
@@ -119,7 +119,7 @@ winpca chromplot 2504_humans/${PREFIX} chr17:45150000-46600000 -g population -m 
 ```
 
 ## 4.2 &nbsp;| &nbsp; 110 _Cannabis sativa_ 
-### Data from [Ren et al. (2021)](https://www.science.org/doi/10.1126/sciadv.abg2286)
+**Data from [Ren et al. (2021)](https://www.science.org/doi/10.1126/sciadv.abg2286)**
 
 First, download the VCF from Dryad:
 ```
@@ -204,7 +204,7 @@ winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.meta
 <br/>
 
 ## 4.3 &nbsp;| &nbsp; 291 cichlids
-### Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)
+**Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)**
 
 Download the VCF:
 ```
@@ -272,7 +272,7 @@ winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 <br/>
 
 ## 4.4 &nbsp;| &nbsp; 71 rodents
-### Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)
+**Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)**
 
 Fetch autosomal BEAGLE files:
 ```
