@@ -1,5 +1,5 @@
 ## Disclaimer
-Below is the source code used to generate Fig. 1 from our recent [preprint](LINK). All data must be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend complete the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and may not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script.
+Below is the source code used to generate Fig. 1 from our recent [preprint](LINK). All can be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend completing the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and will not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script.
 
 ## Auxiliary files and setup
 Some auxiliary files (e.g. metadata, chromosome sizes) are available for download and are derived from the linked repositories and publications. First, download these prepared files:
@@ -13,15 +13,112 @@ wget -O aux [**LINK**]
 ```
 
 ## 4.1 &nbsp;| &nbsp; Divergence landscape among 2,504 humans 
-### Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38)
+### Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))
 
-To get started, download and .
+Requirement: [bcftools](https://github.com/samtools/bcftools)
+
+To get started, download and prepare the autosomal VCF files:
 ```
-git clone https://github.com/MoritzBlumer/winpca_tutorial
-cd winpca_tutorial
+# create a directory
+mkdir -p 2504_humans
+
+# fetch VCFs
+FTP_PREFIX=http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  wget -O 2504_humans/${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz)
+done < <(cat aux/humans.chrom_sizes.tsv)
+
+# Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  bcftools view -O z -m 2 -M 2 -S aux/humans.samples.lst 2504_humans/chr${CHROM}.raw.vcf.gz > 2504_humans/chr${CHROM}.vcf.gz
+  rm 2504_humans/chr${CHROM}.raw.vcf.gz
+done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
-## 4.2  |  Genetic structure and a putative inversion in _Cannabis sativa_ 
+Run windowed PCA chromosome-wise:
+```
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  SIZE=$(echo "$LINE" | cut -f2)
+  winpca pca 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} d2504_humans/${CHROM} -i 100000
+done < <(cat aux/humans.chrom_sizes.tsv)
+```
+
+Re-polarize with a guide sample (HG03078):
+```
+GUIDE_SAMPLE= HG03078
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  winpca polarize 2504_humans/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
+done < <(cat aux/humans.chrom_sizes.tsv)
+```
+
+Flip specific windows/chromosomes:
+```
+winpca flip 2504_humans/chr1 --r -w 118500000,176500000,193500000,195500000,227500000
+winpca flip 2504_humans/chr2 -w 61500000,91500000-241500000,175500000,192500000
+winpca flip 2504_humans/chr3 -w 49500000-50500000,91500000,95500000,125500000,162500000-163500000
+winpca flip 2504_humans/chr4 -w 57500000,103500000
+winpca flip 2504_humans/chr5 -w 134700000
+winpca flip 2504_humans/chr6 -w 63500000
+winpca flip 2504_humans/chr7 -w 58500000-62500000,69500000,76500000
+winpca flip 2504_humans/chr8 -w 10000000,23500000,34500000,36500000
+winpca flip 2504_humans/chr10 --r 
+winpca flip 2504_humans/chr11 -w 89500000,37500000,86500000
+winpca flip 2504_humans/chr12 -w 110500000
+winpca flip 2504_humans/chr14 --r -w 67400000
+winpca flip 2504_humans/chr15 -w 18600000
+winpca flip 2504_humans/chr17 -w 26500000
+winpca flip 2504_humans/chr18 -w 16500000-17500000,33500000
+winpca flip 2504_humans/chr20 -w 20500000
+winpca flip 2504_humans/chr11 -w 110500000
+```
+
+Plot chromosome-wise:
+```
+# set plot colors
+COLORS='LWK:b7984d,GWD:e2b64c,MSL:d0b64d,ACB:d49a43,ASW:c16b36,YRI:e1b65a,ESN:ebcc51,PEL:b5302c,MXL:b0253a,CLM:b0253a,PUR:a34128,BEB:672a7b,STU:8c5793,ITU:8c3a5d,PJL:ad2f7f,GIH:5d4489,CHB:b8c750,KHV:7faa53,CHS:8daf4f,JPT:5e8a48,CDX:6e974b,FIN:81b6c2,GBR:96c3db,IBS:7a8ec0,CEU:3a4c92,TSI:2e3468'
+
+# plot
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  SIZE=$(echo "$LINE" | cut -f2)
+  winpca chromplot 2504_humans/${chrom} ${CHROM}:1-${SIZE} -g population -m 2504_humans/humans.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+done < <(cat aux/humans.chrom_sizes.tsv)
+```
+
+Plot genome-wide:
+```
+# compile comma-separated list of chromosomes
+CHROMS=$(cut -f1 aux/humans.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
+
+# plot
+winpca genomeplot 2504_humans/ $CHROMS -g clade -m aux/humans.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
+```
+
+Increased resolution scan of the 17q21 inversion:
+```
+# set PREFIX,CHROM, REGION 
+PREFIX=8p23_inv
+CHROM=chr8
+REGION=${CHROM}:6000000-14000000
+
+# index VCF
+bcftools index --threads 10 2504_humans/${CHROM}.vcf.gz
+
+# subset to focal region
+bcftools view -O z 2504_humans/${CHROM}.vcf.gz $REGION > 2504_humans/${PREFIX}.vcf.gz
+
+# run windowed PCA
+winpca pca 2504_humans/${PREFIX}.vcf.gz $REGION 2504_humans/${PREFIX} -w 100000 -i 10000
+
+# plot
+winpca chromplot 2504_humans/${PREFIX} chr17:45150000-46600000 -g population -m aux/humans.metadata.tsv -c $COLORS -f HTML,PDF
+```
+
+## 4.2 &nbsp;| &nbsp; Genetic structure and a putative inversion in _Cannabis sativa_ 
 ### Data from [Ren et al. (2021)](https://www.science.org/doi/10.1126/sciadv.abg2286)
 
 First, download the VCF from Dryad:
@@ -106,7 +203,7 @@ winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.meta
 
 <br/>
 
-## 4.3  |  Recombination suppression in a cichlid cross
+## 4.3 &nbsp;| &nbsp; Recombination suppression in a cichlid cross
 ### Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)
 
 Download the VCF:
@@ -174,7 +271,7 @@ winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 
 <br/>
 
-## 4.4  |  Mosaic genome of a recent mouse hybrid
+## 4.4 &nbsp;| &nbsp; Mosaic genome of a recent mouse hybrid
 ### Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)
 
 Fetch autosomal BEAGLE files:
