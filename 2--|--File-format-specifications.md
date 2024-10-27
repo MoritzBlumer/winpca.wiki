@@ -1,4 +1,4 @@
-# Input files
+# 2.1 &nbsp;| &nbsp; Input files
 
 _An example for each input file type is included in ```test_data/input file```._
 <br>
@@ -91,7 +91,7 @@ ind_3      species_1  UK        18X
 
 <br>
 
-# Output files
+# 2.2 &nbsp;| &nbsp; Output files
 
 ```winpca``` generates two types of tab-separated data files per run: _window stats_ and _per-sample data_ files. Additionally, plots in HTML and/or PDF format can be generated with ```winpca chromplot``` and ```winpca genomeplot```.
 <br>
@@ -133,7 +133,7 @@ pos       w_idx  n_var  pc_1_ve  pc_2_ve
 
 <br>
 
-# Output plots
+## Output plots
 
 Below are examples of chromosome (```winpca chromplot```) and genome-wide (```winpca genomeplot```) output plots. Supported export formats are HTML (interactive), PDF, SVG and PNG. Check out the tutorial to learn how to make them from scratch.
 
