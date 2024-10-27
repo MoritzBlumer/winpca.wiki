@@ -2,6 +2,10 @@
 
 Below is an example of a typical WinPCA run. We will be using a simplified and subsampled VCF of 256 _Anopheles gambiae_ individuals, all data is derived from the [publicly available phase 2 dataset of the Ag1000G project](https://www.malariagen.net/data_package/ag1000g-phase-2-ar1/).
 
+<br>
+
+## Setup
+
 To get started, clone and enter the tutorial repository.
 ```
 git clone https://github.com/MoritzBlumer/winpca_tutorial
@@ -44,6 +48,8 @@ Have a look at the [VCF format specifications](https://samtools.github.io/hts-sp
 
 <br>
 
+## Windowed PCA
+
 The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig). Let's first have a look at the help text by typing ```winpca pca -h```:
 ```
 usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t] <VARIANT_FILE> <REGION> <PREFIX>
@@ -82,6 +88,10 @@ anopheles.chrom_sizes.tsv
 anopheles.metadata.tsv
 anopheles.vcf.gz
 ```
+
+<br>
+
+## Chromosomal plot
 
 Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values.Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
 ```
@@ -135,6 +145,10 @@ winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10 
 
 This time, we can see two bands in the inversion region – this time the individuals heterozygous for the two inversion haplotypes (i.e. the ones from the central band in the PC1 plot) are forming the top band. Since they combine two divergent haplotypes in the inversion region they carry more heterozygous sites! You can spot check this for a few samples IDs using the hover display in both plots.
 
+<br>
+
+## Batch processing
+
 Let's now move on and run windowed PCAs and generate plots for all five chromosomes. We can do this in a loop by parsing chromosome names and sizes from the provided ```anopheles.chrom_sizes.tsv``` file. This time we will plot every 5th window (```-i```) for a slightly higher resolution. This will overwrite our previous ```2L.pc_1.html``` file.
 ```
 while IFS= read -r LINE ; do
@@ -146,6 +160,10 @@ done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
 Once all runs have completed without error, make sure that all expected all output files are present (```ls -1```). 
+
+<br>
+
+## Flip windows/chromosomes manually
 
 While browsing the new output files, you may realize that the auto-polarization wasn't 100% effective, and a few regions, e.g. 44450000-59900000 and the entire chromosome 3L should be flipped. When browsing at higher resolution, a few smaller regions will come up. These can be fixed using the ```winpca flip```command. Let's look at the help menu first (```-h```):
 ```
@@ -169,6 +187,10 @@ winpca flip 2R -w 44450000-59900000
 winpca flip 3R --r
 winpca flip X -w 1400000,4150000-4300000,5600000-8150000,20400000-21100000,21250000-23800000
 ```
+
+<br>
+
+## Genome-wide plots
 
 Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN IDs```. 
 We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
