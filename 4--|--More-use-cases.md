@@ -1,7 +1,7 @@
 ## Disclaimer
 Below is the source code used to generate Fig. 1 from our recent [preprint](LINK). All data must be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend complete the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and may not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script.
 
-## 1.1 &nbsp;| &nbsp;  |  Auxiliary files and setup
+## Auxiliary files and setup
 Some auxiliary files (e.g. metadata, chromosome sizes) are available for download and are derived from the linked repositories and publications. First, download these prepared files:
 ```
 # set up and enter directory
@@ -12,7 +12,7 @@ cd use_cases
 wget -O aux [**LINK**]
 ```
 
-# 4.1 &nbsp;| &nbsp; Divergence landscape among 2,504 humans 
+## 4.1 &nbsp;| &nbsp; Divergence landscape among 2,504 humans 
 ### Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38)
 
 To get started, download and .
@@ -21,7 +21,7 @@ git clone https://github.com/MoritzBlumer/winpca_tutorial
 cd winpca_tutorial
 ```
 
-# 4.2  |  Genetic structure and a putative inversion in _Cannabis sativa_ 
+## 4.2  |  Genetic structure and a putative inversion in _Cannabis sativa_ 
 ### Data from [Ren et al. (2021)](https://www.science.org/doi/10.1126/sciadv.abg2286)
 
 First, download the VCF from Dryad:
@@ -106,7 +106,7 @@ winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.meta
 
 <br/>
 
-# 4.3  |  Recombination suppression in a cichlid cross
+## 4.3  |  Recombination suppression in a cichlid cross
 ### Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)
 
 Download the VCF:
@@ -174,5 +174,5 @@ winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 
 <br/>
 
-# 4.4  |  Mosaic genome of a recent mouse hybrid
+## 4.4  |  Mosaic genome of a recent mouse hybrid
 ### Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)
