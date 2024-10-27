@@ -1,4 +1,4 @@
-# Overview
+# 1.1 &nbsp;| &nbsp;Overview
 
 WinPCA is structured into different methods that can be sequentially executed to run windowed PC analyses, process results and to create interactive plots.
 Methods are invoked by typing ```winpca {method}```. A manual page for each method is available via ```winpca {method} -h```.
@@ -10,7 +10,7 @@ See the below sections for a detailed explanation of the command line arguments 
 <br>
 <br>
 
-# ```winpca pca```
+# 1.2 &nbsp;| &nbsp; ```winpca pca```
 
 Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL).
 
@@ -54,7 +54,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 <br>
 <br>
 
-# ```winpca polarize```
+# 1.3 &nbsp;| &nbsp; ```winpca polarize```
 
 (Re)-polarize windowed PC data from a previous run. Overwrites input data.
 
@@ -80,7 +80,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 <br>
 <br>
 
-# ```winpca flip```
+# 1.4 &nbsp;| &nbsp; ```winpca flip```
 
 Flip/reflect windowed PC data from a previous run (multiply values by -1). Overwrites input data. 
 
@@ -103,7 +103,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 <br>
 
 
-# ```winpca chromplot```
+# 1.5 &nbsp;| &nbsp; ```winpca chromplot```
 
 Plot PC1, PC2, heterozygosity and per window stats for a specified input chromosome.
 
@@ -145,7 +145,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 <br>
 <br>
 
-# ```winpca genomeplot```
+# 1.6 &nbsp;| &nbsp; ```winpca genomeplot```
 
 Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
@@ -187,7 +187,7 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 <br>
 <br>
 
-# ```config.py```
+# 1.7 &nbsp;| &nbsp; ```config.py```
 
 [Changing the config is not necessary for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and additional parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2024-10-18) config looks like this:
 ```
