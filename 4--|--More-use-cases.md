@@ -51,7 +51,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cannabis.chrom_sizes.tsv)
 ```
 
-Flip specific windows and chromosomes using provided files:
+Flip specific windows/chromosomes using provided files:
 ```
 winpca flip 110_cannabis/01 -w aux/cannabis.01.flip.lst
 winpca flip 110_cannabis/02 -w aux/cannabis.02.flip.lst
@@ -136,7 +136,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
-Flip specific windows and chromosomes using provided files:
+Flip specific windows/chromosomes:
 ```
 winpca flip 291_cichlids/chr1 --r -w 39500000-40650000
 winpca flip 291_cichlids/chr3 --r -w 500000-1700000,2750000-6950000,31800000-51800000 
@@ -152,10 +152,10 @@ winpca flip 291_cichlids/chr20 --r
 
 Plot chromosome-wise:
 ```
-# set colors
+# set plot colors
 COLORS='F3:7a7a7a,F2:ababab,F1:5a7ce8,G0_F:f08018,G0_M:109410'
 
-# chromplot
+# plot
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
@@ -176,3 +176,76 @@ winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 
 ## 4.4  |  Mosaic genome of a recent mouse hybrid
 ### Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)
+
+Fetch autosomal BEAGLE files:
+```
+# create a directory
+mkdir -p 71_phyllotis
+
+# fetch VCF
+wget -O 71_phyllotis/chr1.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr2.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr3.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr4.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr5.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr6.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr7.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr8.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr9.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr10.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr11.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr12.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr14.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr15.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr16.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr17.beagle.gz [**LINK**]
+wget -O 71_phyllotis/chr18.beagle.gz [**LINK**]
+```
+
+Run windowed PCA chromosome-wise:
+```
+while IFS= read -r LINE ; do
+  CHROM=$(echo "$LINE" | cut -f1)
+  SIZE=$(echo "$LINE" | cut -f2)
+  winpca pca 71_phyllotis/${CHROM}.beagle.gz ${CHROM}:1-${SIZE} 71_phyllotis/${CHROM} -i 25000 -v GL
+done < <(aux/phyllotis.chrom_sizes.tsv)
+```
+
+Flip specific windows/chromosomes:
+```
+winpca flip 71_phyllotis/chr2 --r
+winpca flip 71_phyllotis/chr3 -w 103125000-157750000
+winpca flip 71_phyllotis/chr4 -w 86175000-145300000
+winpca flip 71_phyllotis/chr5 -w 83100000-147975000
+winpca flip 71_phyllotis/chr6 --r
+winpca flip 71_phyllotis/chr7 -w 75675000-115050000
+winpca flip 71_phyllotis/chr8 -w 73900000-116275000
+winpca flip 71_phyllotis/chr10 -w 69725000-106225000
+winpca flip 71_phyllotis/chr11 --r
+winpca flip 71_phyllotis/chr12 -w 67250000-119875000
+winpca flip 71_phyllotis/chr15 -w 54125000-95500000
+winpca flip 71_phyllotis/chr16 -w 49125000-87125000
+winpca flip 71_phyllotis/chr19 --r
+```
+
+Plot chromosome-wise:
+```
+# set plot colors
+COLORS='vaccarum:346beb,limatus:109410,hybrid:eb3434'
+
+# plot
+while IFS= read -r line ; do
+  CHROM=$(echo "$line" | cut -f1)
+  SIZE=$(echo "$line" | cut -f2)
+  winpca chromplot 71_phyllotis/${CHROM} ${CHROM}:1-${SIZE} -g species -m aux/phyllotis.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+done < <(cat aux/phyllotis.chrom_sizes.tsv)
+```
+
+Plot genome-wide:
+```
+# compile comma-separated list of chromosomes
+CHROMS=$(cut -f1 aux/phyllotis.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
+
+# plot
+winpca genomeplot 71_phyllotis/ $CHROMS -g species -m aux/phyllotis.metadata.tsv -i 10 -f PDF,HTML -c $COLORS
+```
