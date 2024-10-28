@@ -1,6 +1,5 @@
 # 2.1 &nbsp;| &nbsp; Input files
 
-_An example for each input file type is included in ```test_data/input file```._
 <br>
 
 ## VCF
