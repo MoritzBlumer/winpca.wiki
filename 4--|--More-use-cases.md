@@ -4,12 +4,12 @@ Below is the source code used to generate Fig. 1 from our recent [preprint](LINK
 ## Auxiliary files and setup
 Some auxiliary files (e.g. metadata, chromosome sizes) are available for download and are derived from the linked repositories and publications. First, download these prepared files:
 ```
-# set up and enter directory
-mkdir -p use_cases
-cd use_cases
+# set up and enter working directory
+mkdir -p wicpca_use_cases && cd wicpca_use_cases
 
-# fetch auxiliary files
-wget -O aux [**LINK**]
+# fetch and decompress auxiliary files
+wget https://github.com/MoritzBlumer/misc/raw/refs/heads/main/aux.zip
+unzip aux.zip && rm -f aux.zip
 ```
 
 ## 4.1 &nbsp;| &nbsp; 2,504 humans 
@@ -17,7 +17,7 @@ wget -O aux [**LINK**]
 
 Requirement: [bcftools](https://github.com/samtools/bcftools)
 
-To get started, download and prepare the autosomal VCF files:
+### To get started, download and preprocess autosomal VCF files:
 ```
 # create a directory
 mkdir -p 2504_humans
@@ -29,15 +29,15 @@ while IFS= read -r LINE ; do
   wget -O 2504_humans/${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz)
 done < <(cat aux/humans.chrom_sizes.tsv)
 
-# Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs
+# Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs and remove "raw" VCFs
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   bcftools view -O z -m 2 -M 2 -S aux/humans.samples.lst 2504_humans/chr${CHROM}.raw.vcf.gz > 2504_humans/chr${CHROM}.vcf.gz
-  rm 2504_humans/chr${CHROM}.raw.vcf.gz
+  rm -f 2504_humans/chr${CHROM}.raw.vcf.gz
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
-Run windowed PCA chromosome-wise:
+### Run windowed PCA chromosome-wise:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -46,7 +46,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
-Re-polarize with a guide sample (HG03078):
+### Re-polarize with a guide sample (HG03078):
 ```
 GUIDE_SAMPLE= HG03078
 while IFS= read -r LINE ; do
@@ -55,7 +55,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
-Flip specific windows/chromosomes:
+### Flip specific windows/chromosomes:
 ```
 winpca flip 2504_humans/chr1 --r -w 118500000,176500000,193500000,195500000,227500000
 winpca flip 2504_humans/chr2 -w 61500000,91500000-241500000,175500000,192500000
@@ -76,7 +76,7 @@ winpca flip 2504_humans/chr20 -w 20500000
 winpca flip 2504_humans/chr11 -w 110500000
 ```
 
-Plot chromosome-wise:
+### Plot chromosome-wise:
 ```
 # set plot colors
 COLORS='LWK:b7984d,GWD:e2b64c,MSL:d0b64d,ACB:d49a43,ASW:c16b36,YRI:e1b65a,ESN:ebcc51,PEL:b5302c,MXL:b0253a,CLM:b0253a,PUR:a34128,BEB:672a7b,STU:8c5793,ITU:8c3a5d,PJL:ad2f7f,GIH:5d4489,CHB:b8c750,KHV:7faa53,CHS:8daf4f,JPT:5e8a48,CDX:6e974b,FIN:81b6c2,GBR:96c3db,IBS:7a8ec0,CEU:3a4c92,TSI:2e3468'
@@ -89,7 +89,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
-Plot genome-wide:
+### Plot genome-wide:
 ```
 # compile comma-separated list of chromosomes
 CHROMS=$(cut -f1 aux/humans.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
@@ -98,7 +98,7 @@ CHROMS=$(cut -f1 aux/humans.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
 winpca genomeplot 2504_humans/ $CHROMS -g clade -m aux/humans.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
 ```
 
-Increased resolution scan of the 17q21 inversion:
+### Increased resolution scan of the 17q21 inversion:
 ```
 # set PREFIX,CHROM, REGION 
 PREFIX=8p23_inv
@@ -121,7 +121,7 @@ winpca chromplot 2504_humans/${PREFIX} chr17:45150000-46600000 -g population -m 
 ## 4.2 &nbsp;| &nbsp; 110 _Cannabis sativa_ 
 **Data from [Ren et al. (2021)](https://www.science.org/doi/10.1126/sciadv.abg2286)**
 
-First, download the VCF from Dryad:
+### First, download the VCF from Dryad:
 ```
 # create a directory
 mkdir -p 110_cannabis
@@ -130,7 +130,7 @@ mkdir -p 110_cannabis
 wget -O 110_cannabis/cannabis.vcf.gz https://datadryad.org/stash/downloads/file_stream/844426
 ```
 
-Run windowed PCA chromosome-wise:
+### Run windowed PCA chromosome-wise:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -139,7 +139,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cannabis.chrom_sizes.tsv)
 ```
 
-Re-polarize with a guide sample (COA):
+### Re-polarize with a guide sample (COA):
 ```
 GUIDE_SAMPLE=COA
 while IFS= read -r LINE ; do
@@ -148,7 +148,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cannabis.chrom_sizes.tsv)
 ```
 
-Flip specific windows/chromosomes using provided files:
+### Flip specific windows/chromosomes using provided files:
 ```
 winpca flip 110_cannabis/01 -w aux/cannabis.01.flip.lst
 winpca flip 110_cannabis/02 -w aux/cannabis.02.flip.lst
@@ -162,7 +162,7 @@ winpca flip 110_cannabis/09 -w aux/cannabis.09.flip.lst
 winpca flip 110_cannabis/10 -w aux/cannabis.10.flip.lst
 ```
 
-Plot chromosome-wise:
+### Plot chromosome-wise:
 ```
 # set plot colors
 COLORS='basal_cannabis:3884e0,hemp_type:bd4840,drug_type:178f2d,drug_type_feral:9ad134'
@@ -175,7 +175,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cannabis.chrom_sizes.tsv)
 ```
 
-Plot genome-wide:
+### Plot genome-wide:
 ```
 # compile comma-separated list of chromosomes
 CHROMS=$(cut -f1 aux/cannabis.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
@@ -184,7 +184,7 @@ CHROMS=$(cut -f1 aux/cannabis.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
 winpca genomeplot 110_cannabis/ $CHROMS -g clade -m aux/cannabis.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
 ```
 
-Increased resolution scan of the chromosome 9 inversion:
+### Increased resolution scan of the chromosome 9 inversion:
 ```
 # set PREFIX,CHROM, REGION 
 PREFIX=chr9_inv
@@ -206,7 +206,7 @@ winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.meta
 ## 4.3 &nbsp;| &nbsp; 291 cichlids
 **Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)**
 
-Download the VCF:
+### Download the VCF:
 ```
 # create a directory
 mkdir -p 291_cichlids
@@ -215,7 +215,7 @@ mkdir -p 291_cichlids
 wget -O 291_cichlids/cichlids.vcf.gz [**LINK**]
 ```
 
-Run windowed PCA chromosome-wise:
+### Run windowed PCA chromosome-wise:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -224,7 +224,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
-Re-polarize with a guide sample (2021cicX11218981):
+### Re-polarize with a guide sample (2021cicX11218981):
 ```
 GUIDE_SAMPLE=2021cicX11218981
 while IFS= read -r LINE ; do
@@ -233,7 +233,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
-Flip specific windows/chromosomes:
+### Flip specific windows/chromosomes:
 ```
 winpca flip 291_cichlids/chr1 --r -w 39500000-40650000
 winpca flip 291_cichlids/chr3 --r -w 500000-1700000,2750000-6950000,31800000-51800000 
@@ -247,7 +247,7 @@ winpca flip 291_cichlids/chr19 --r  -w 27650000-30350000
 winpca flip 291_cichlids/chr20 --r  
 ```
 
-Plot chromosome-wise:
+### Plot chromosome-wise:
 ```
 # set plot colors
 COLORS='F3:7a7a7a,F2:ababab,F1:5a7ce8,G0_F:f08018,G0_M:109410'
@@ -260,7 +260,7 @@ while IFS= read -r LINE ; do
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
-Plot genome-wide:
+### Plot genome-wide:
 ```
 # compile comma-separated list of chromosomes
 CHROMS=$(cut -f1 aux/cichlids.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
@@ -274,7 +274,7 @@ winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 ## 4.4 &nbsp;| &nbsp; 71 rodents
 **Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)**
 
-Fetch autosomal BEAGLE files:
+### Fetch autosomal BEAGLE files:
 ```
 # create a directory
 mkdir -p 71_phyllotis
@@ -299,7 +299,7 @@ wget -O 71_phyllotis/chr17.beagle.gz [**LINK**]
 wget -O 71_phyllotis/chr18.beagle.gz [**LINK**]
 ```
 
-Run windowed PCA chromosome-wise:
+### Run windowed PCA chromosome-wise:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -308,7 +308,7 @@ while IFS= read -r LINE ; do
 done < <(aux/phyllotis.chrom_sizes.tsv)
 ```
 
-Flip specific windows/chromosomes:
+### Flip specific windows/chromosomes:
 ```
 winpca flip 71_phyllotis/chr2 --r
 winpca flip 71_phyllotis/chr3 -w 103125000-157750000
@@ -325,7 +325,7 @@ winpca flip 71_phyllotis/chr16 -w 49125000-87125000
 winpca flip 71_phyllotis/chr19 --r
 ```
 
-Plot chromosome-wise:
+### Plot chromosome-wise:
 ```
 # set plot colors
 COLORS='vaccarum:346beb,limatus:109410,hybrid:eb3434'
@@ -338,7 +338,7 @@ while IFS= read -r line ; do
 done < <(cat aux/phyllotis.chrom_sizes.tsv)
 ```
 
-Plot genome-wide:
+### Plot genome-wide:
 ```
 # compile comma-separated list of chromosomes
 CHROMS=$(cut -f1 aux/phyllotis.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
