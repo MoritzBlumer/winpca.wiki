@@ -1,5 +1,5 @@
 ## Disclaimer
-Below is the source code used to generate Fig. 1 from our recent [preprint](LINK). All can be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend completing the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and will not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script.
+Below is the source code used to generate Fig. 1 from our recent [preprint](LINK). All can be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend completing the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and will not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script (except temporary changes to the WinPCA config in section 4.1).
 
 ## Auxiliary files and setup
 Some auxiliary files (e.g. metadata, chromosome sizes) are available for download and are derived from the linked repositories and publications. First, download these prepared files:
@@ -38,6 +38,7 @@ done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
 ### Run windowed PCA chromosome-wise:
+Since in this dataset PASS sites are not annotated as such in the filter column, temporarily disable the ```VCF_PASS_FILTER``` by setting it to ```False```in the WinPCA config file (```winpca/modules/config.py```). Now process all chromosomes in a loop:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -45,6 +46,7 @@ while IFS= read -r LINE ; do
   winpca pca 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} d2504_humans/${CHROM} -i 100000
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
+Don't forget to set revert ```VCF_PASS_FILTER``` back to ```True```for the remaining analyses.
 
 ### Re-polarize with a guide sample (HG03078):
 ```
