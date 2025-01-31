@@ -8,7 +8,7 @@ Below is an example of a typical WinPCA run. We will be using a simplified and s
 
 To get started, clone and enter the tutorial repository.
 ```
-git clone https://github.com/MoritzBlumer/winpca_tutorial
+git lfs clone https://github.com/MoritzBlumer/winpca_tutorial
 cd winpca_tutorial
 ```
 
