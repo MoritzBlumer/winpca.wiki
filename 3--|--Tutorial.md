@@ -192,7 +192,7 @@ winpca flip X -w 1400000,4150000-4300000,5600000-8150000,20400000-21100000,21250
 
 ## Genome-wide plot
 
-Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN IDs```. 
+Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN_IDs```. 
 We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
 
 ```
