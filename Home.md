@@ -13,4 +13,4 @@ Browse the [documentation](https://github.com/MoritzBlumer/winpca/wiki/1--%7C--U
 <br>
 <br>
 
-A complementary script to compute and plot (non-windowed) principal components from a VCF file is available [here](https://github.com/MoritzBlumer/utilities)(vcf_pca.py).
+A complementary script to compute and visualize (non-windowed) principal components from a hard-called genotypes in a VCF file is available [here](https://github.com/MoritzBlumer/utilities) ('vcf_pca.py').
