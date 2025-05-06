@@ -7,3 +7,5 @@ Browse the [documentation](https://github.com/MoritzBlumer/winpca/wiki/1--%7C--U
 
 ![cichlids](https://github.com/user-attachments/assets/3376bbca-f49b-477e-bfb7-f6bbb6a6efee)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Example of a WinPCA analysis:** Chromosome-scale inversions in benthic Malawi cichlids (from our recent [preprint](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract))
+
+A complementary script to compute and plot (non-windowed) principal components from a VCF file is available [here](https://github.com/MoritzBlumer/utilities)(vcf_pca.py).
