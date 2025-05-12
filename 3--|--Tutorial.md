@@ -9,7 +9,7 @@ Below is an example of a typical WinPCA run. We will be using a simplified and s
 To get started, download the tutorial files.
 ```
 wget https://github.com/MoritzBlumer/winpca_tutorial/releases/download/v1.0.0/winpca_tutorial.zip
-unzip winpca_tutorial.zip -d winpca_tutorial
+unzip winpca_tutorial.zip -d winpca_tutorial && rm winpca_tutorial.zip
 cd winpca_tutorial
 ```
 
