@@ -78,7 +78,7 @@ options:
 We must specify at least a prefix for the output files, the path to the variant file and the region. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w``` and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
 For chromosome 2L of size 49,364,325 bp, this can be achieved by the following prompt: 
 ```
-winpca pca anopheles.vcf.gz 2L 2L:1-49364325
+winpca pca 2L anopheles.vcf.gz 2L:1-49364325
 ```
 
 This will generate four additional files (```ls -1```); Have a look at the [output file format specifications](https://github.com/MoritzBlumer/winpca/wiki/2--%7C--File-format-specifications#output-files) where they are explained in detail.
@@ -157,7 +157,7 @@ Let's now move on and run windowed PCAs and generate plots for all five chromoso
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca anopheles.vcf.gz ${CHROM}:1-${SIZE} ${CHROM}
+  winpca pca ${CHROM} anopheles.vcf.gz ${CHROM}:1-${SIZE}
   winpca chromplot ${CHROM} ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g population -i 5
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
