@@ -38,7 +38,7 @@ done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
 ### Run windowed PCA chromosome-wise:
-Since in this dataset PASS sites are not annotated as such in the filter column, temporarily disable the ```VCF_PASS_FILTER``` by setting it to ```False```in the WinPCA config file (```winpca/modules/config.py```). Now process all chromosomes in a loop:
+Since in this dataset PASS sites are not annotated as such in the filter column, set the ```--np```flag which disables the ```VCF_PASS_FILTER``` setting in the WinPCA config file (```winpca/modules/config.py```). Now process all chromosomes in a loop:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -46,7 +46,6 @@ while IFS= read -r LINE ; do
   winpca pca d2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
-Don't forget to set revert ```VCF_PASS_FILTER``` back to ```True```for the remaining analyses.
 
 ### Re-polarize with a guide sample (HG03078):
 ```
