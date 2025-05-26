@@ -114,7 +114,7 @@ pos       ind_1     ind_2    ind_3   [...]
 <br>
 
 ## _Window stats_ file
-One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 5 columns: (1) window midpoint/pos, (2) window index, (3) the number of included variants, (4) the percentage of variance explained by PC1, and (5) the percentage of variance explained by PC 2.
+One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 16 columns: (1) window midpoint/pos, (2) window index, (3) window start position, (4) window stop position, (5) the number of included variants, (6-16) the percentage of variance explained by PC1 to PC10.
 
 _Example of _window stats_ file:_ ```{prefix}.stat.tsv.gz```:
 ```
