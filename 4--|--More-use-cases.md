@@ -43,7 +43,7 @@ Since in this dataset PASS sites are not annotated as such in the filter column,
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} d2504_humans/${CHROM} -i 100000
+  winpca pca d2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 Don't forget to set revert ```VCF_PASS_FILTER``` back to ```True```for the remaining analyses.
@@ -114,7 +114,7 @@ bcftools index --threads 10 2504_humans/${CHROM}.vcf.gz
 bcftools view -O z 2504_humans/${CHROM}.vcf.gz $REGION > 2504_humans/${PREFIX}.vcf.gz
 
 # run windowed PCA
-winpca pca 2504_humans/${PREFIX}.vcf.gz $REGION 2504_humans/${PREFIX} -w 100000 -i 10000
+winpca pca 2504_humans/${PREFIX} 2504_humans/${PREFIX}.vcf.gz $REGION -w 100000 -i 10000
 
 # plot
 winpca chromplot 2504_humans/${PREFIX} chr17:45150000-46600000 -g population -m aux/humans.metadata.tsv -c $COLORS -f HTML,PDF
@@ -137,7 +137,7 @@ wget -O 110_cannabis/cannabis.vcf.gz https://datadryad.org/stash/downloads/file_
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 110_cannabis/cannabis.vcf.gz ${CHROM}:1-${SIZE} 110_cannabis/${CHROM}
+  winpca pca 110_cannabis/${CHROM} 110_cannabis/cannabis.vcf.gz ${CHROM}:1-${SIZE}
 done < <(cat aux/cannabis.chrom_sizes.tsv)
 ```
 
@@ -194,7 +194,7 @@ CHROM=09
 REGION=${CHROM}:1-10000000
 
 # run windowed PCA
-winpca pca 110_cannabis/cannabis.vcf.gz $REGION 110_cannabis/${PREFIX} -w 500000 -i 50000
+winpca pca 110_cannabis/${PREFIX} 110_cannabis/cannabis.vcf.gz $REGION -w 500000 -i 50000
 
 # reflect results to be consistent with the genome-wide plot
 winpca flip $REGION 110_cannabis/${PREFIX} --r
@@ -222,7 +222,7 @@ wget -O 291_cichlids/cichlids.vcf.gz [**LINK**]
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 291_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE} 291_cichlids/${CHROM}
+  winpca pca 291_cichlids/${CHROM} 291_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -306,7 +306,7 @@ wget -O 71_phyllotis/chr18.beagle.gz [**LINK**]
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 71_phyllotis/${CHROM}.beagle.gz ${CHROM}:1-${SIZE} 71_phyllotis/${CHROM} -i 25000 -v GL
+  winpca pca 71_phyllotis/${CHROM} 71_phyllotis/${CHROM}.beagle.gz ${CHROM}:1-${SIZE} -i 25000 -v GL
 done < <(aux/phyllotis.chrom_sizes.tsv)
 ```
 
