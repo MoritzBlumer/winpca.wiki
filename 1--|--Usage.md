@@ -16,6 +16,7 @@ See the below sections for a detailed explanation of the command line arguments 
 <br>
 <br>
 
+
 # 1.2 &nbsp;| &nbsp; ```winpca pca```
 
 Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL).
@@ -39,7 +40,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-w```/```--window_size``` [ 1000000 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sliding window size in base pairs (bp).
 
-```-i```/```--increment``` [ 10000 ]<br>
+```-i```/```--increment``` [ 100000 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Step size in base pairs (bp).
 
 ```-m```/```--min_maf``` [ 0.01 ]<br>
@@ -57,8 +58,15 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-t```/```--threads``` [ 2 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Number of threads. Multithreading is only used when by PCAngsd, i.e. when providing GL/PL variants.
 
+```--np```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable the VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```modules/config.py```).
+
+```--x```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Use SNP count (not bp) for window size (-w) and increment (-i). This automatically activates mean imputation and disables the MAF filter. Effectively this means that window size is variable but the number of SNPs is constant.
+
 <br>
 <br>
+
 
 # 1.3 &nbsp;| &nbsp; ```winpca polarize```
 
@@ -69,13 +77,10 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```PREFIX```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix used for this run in ```winpca pca``` command.
 
-```REGION```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Genomic region. Region must be specified in the format chrom:start-end, 'chrom' being the sequence ID in the variant file (e.g. the CHROM column in a VCF), 'start' the start position and 'end' the end position. To perform a WinPCA analysis for a an entire chr1 of size 12,562,894 bp, specify 'chr1:1-12562894'. Alternatively, only a part of chromosome can be specified.
-
 ### optional arguments
 
-```-c```/```--principal_component``` [ 1 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize ('1', '2' or 'both').
+```-c```/```--principal_component``` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified by ```PCS``` in ```modules/config.py```.
 
 ```-p```/```--polarize```  [ auto ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('auto' or 'guide_samples').
@@ -83,14 +88,9 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```). The same samples can be specified multiple times which gives them more weight.
 
-```--np```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```modules/config.py```)
-
-```--x                   use SNP count (not bp) for window size (-w) and increment (-i); automatically activates mean imputation and
-                        disables MAF filter
-
 <br>
 <br>
+
 
 # 1.4 &nbsp;| &nbsp; ```winpca flip```
 
@@ -102,11 +102,11 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix used for this run in ```winpca pca``` command.
 
 ### optional arguments
-```-w```/```--windows```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
-
 ```--r```/```--reflect```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag to reflect the entire chromosome, i.e. flip all windows. ```--r```/```--reflect``` is applied independently from ```-w```/```--windows``` and both can be combined.
+
+```-w```/```--windows```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
 
 ```-c```/```--principal_component``` [ 1 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip ('1', '2' or 'both').
@@ -156,6 +156,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 
 <br>
 <br>
+
 
 # 1.6 &nbsp;| &nbsp; ```winpca genomeplot```
 
