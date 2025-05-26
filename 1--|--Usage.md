@@ -129,7 +129,7 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 
 ### optional arguments
 
-```-p```/```--plot_variable``` [ PC1 ]<br>
+```-p```/```--plot_variable``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
 
 ```-m```/```--metadata```<br>
@@ -142,11 +142,11 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
 ''
 
-```-i```/```--interval```<br>
+```-i```/```--interval``` [ 5 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG'). Can also be a comma-separated list to produce the same plot in more than one format, e.g. 'HTML,PDF'.
 
 ```--n```/```--numeric```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag when specifying numeric data as group (-g/--groups). This will prompt a continuous color scale from smallest values (blue) to largest values (yellow).
@@ -185,11 +185,11 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
 ''
 
-```-i```/```--interval```<br>
+```-i```/```--interval``` [ 5 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG'). Can also be a comma-separated list to produce the same plot in more than one format, e.g. 'HTML,PDF'.
 
 ```--n```/```--numeric```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Set flag when specifying numeric data as group (-g/--groups). This will prompt a continuous color scale from smallest values (blue) to largest values (yellow).
@@ -202,7 +202,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 # 1.7 &nbsp;| &nbsp; ```config.py```
 
-[Changing the config is not necessary for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and additional parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2024-10-18) config looks like this:
+[Changing the config is not necessary for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2025-05-26) config looks like this:
 ```
 '''
 Configuration.
@@ -216,20 +216,15 @@ Configuration.
 VAR_FMT = 'GT'             # variant type (one of 'GT', 'GL', 'PL')
 MIN_MAF = 0.01             # minor allele frequency threshold per window
 W_SIZE = 1000000           # window size in bp
-W_STEP = 10000             # step size in bp
+W_STEP = 100000            # step size in bp
 N_THREADS = 2              # # of threads – only affects PCAngsd
-POL_PC = 'both'            # which PC to polarize (one of '1', '2', 'both')
 
 # winpca polarize
 POL_MODE = 'auto'          # polarization mode ('auto' or 'guide_samples')
 
-# winpca flip
-FLIP_PC = '1'              # which PC to modify (one of '1', '2', 'both')
-
 # chromplot + genomeplot
-PLOT_VAR = 'PC1'           # values to plot (one of 'PC1', 'PC2', 'het')
-PLOT_FMT = 'html'          # output  format (one of 'HTML', 'PDF', 'SVG', 'PNG)
-PLOT_INTERVAL = None       # plot only every nth value (10th if specifying 10)
+PLOT_FMT = 'HTML'          # output  format (one of 'HTML', 'PDF', 'SVG', 'PNG)
+PLOT_INTERVAL = 5          # plot only every nth value (5th if specifying 5)
 
 
 
@@ -237,43 +232,47 @@ PLOT_INTERVAL = None       # plot only every nth value (10th if specifying 10)
 #  (these can only be changed here, i.e. no CLI arguments)
 
 # pca
-GL_PL_MIN_VAR_PER_W = 100 # min # of variants per window, otherwise empty output
-GT_MIN_VAR_PER_W = 20     # min # of variants per window, otherwise empty output
-SKIP_MONOMORPHIC = True   # skip invariant sites
-VCF_PASS_FILTER = True    # include only sites where FILTER is set to PASS
-GT_MEAN_IMPUTE = True     # mean-impute missing genotypes (check documentation)
+PCS = [1, 2]               # PCs to output
+PCANGSD_EM_EIG = 2         # sets PCAngsd '-eig' parameter (should be >= PCS)
+PCANGSD_EM_ITER = 100      # max EM iterations to perform (0 --> ngsTools like)
+GT_MIN_VAR_PER_W = 20      # min # of variants per window
+GL_PL_MIN_VAR_PER_W = 100  # min # of variants per window
+VCF_PASS_FILTER = True     # include only PASS sites (disable with --np)
+SKIP_MONOMORPHIC = True    # skip invariant sites (uninformative for PCA)
+GT_MEAN_IMPUTE = True      # mean-impute missing genotypes
+PROC_TRAIL_TRUNC_W = True  # process truncated trailing window if present
 
 # polarize
-N_PREV_WINDOWS = 5        # # of previous windows to consider for polarization
+N_PREV_WINDOWS = 50         # # of previous windows to use for polarization
 
 # chromplot
-CHROMPLOT_W = 1200        # plot width in pixels
-CHROMPLOT_H = 400         # plot height in pixels
+CHROMPLOT_W = 1200         # plot width in pixels
+CHROMPLOT_H = 500          # plot height in pixels
 
 # genomeplot
-GENOMEPLOT_W = 1200       # plot width in pixels
-GENOMEPLOT_H = 500        # plot height in pixels
+GENOMEPLOT_W = 12000        # plot width in pixels
+GENOMEPLOT_H = 5000         # plot height in pixels
 ```
 
 While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
 
 ```GT_MIN_VAR_PER_W```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >25 variable sites usually provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >20 variable sites often still provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further.
 
 ```GL_PL_MIN_VAR_PER_W```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Like GT_MIN_VAR_PER_W, but a slightly more stringent threshold for PCAs on genotype likelihood input data (GL, PL).
 
+```VCF_PASS_FILTER```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour. The ```--np``` ("no pass filter") in the ```winpca pca``` overrides and the ```VCF_PASS_FILTER``` and sets it to ```False```.
+
 ```SKIP_MONOMORPHIC```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects hard-called genotype (GT) input data. It is generally recommended to exclude monomorphic/invariant sites from PCA. Set SKIP_MONOMORPHIC to ```False``` to disable invariant sites being removed before PCA.
 
-```VCF_PASS_FILTER```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour.
-
 ```GT_MEAN_IMPUTE```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects the handling of missing data with hard called genotype (GT) input. The default behaviour is to impute missing calls with the mean of the non-missing genotypes for the respective site. If four samples A, B, C and D had GT calls ```0/0```, ```0/1```, ```1/1``` and ```./.``` for a given site, these would encode for _homozygous ancestral_, _heterozygous_, _homozygous derived_ and _missing_, respectively. Internally (and in a TSV GT input file) they would be represented as ```0``` (_homozygous ancestral_), ```1``` (_heterozygous_), ```2``` (_homozygous derived_) and ```-1```(_missing_). Since PCA algorithms do not handle missing data well, any site/variant with at least one missing GT call (encoded as './.' or '-1') would be removed from a window if GT_MEAN_IMPUTE is set to ```False```. This has the advantage that only high quality variant calls are processed, and would be the preferred option in an ideal world. However, missing data is usually present even in high quality datasets, and with a growing number of samples, ever more sites will have at least a single sample with a missing call. Ultimately, this will often cause the majority of sites to be effectively removed from the analysis, even if 99% of individuals have high quality calls for these sites. For this reason, the default behaviour (GT_MEAN_IMPUTE = ```True```) is to mean-impute missing genotype calls on the fly to prevent losing most of the information. Mean imputation is one of the simplest genotype imputation strategies and has limitations. In the above example, the mean of the non-missing calls (0 + 1 + 2)/3 = 1 would be filled in for the missing call. This allows to include variants despite missing genotype calls, but will cause samples with high missingness to be potentially misrepresented in the output. While mean imputation is a workaround and can produce acceptable results, we recommend to either impute high missingness datasets with a more sophisticated approach (e.g. with [Eagle2](https://alkesgroup.broadinstitute.org/Eagle/#x1-130004)) prior to running WinPCA, or to input genotype likelihoods (GL/PL, ```winpca pca``` option ```-v/--var_format```) to entirely circumvent the issue of missing variant calls.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects the handling of missing data with hard called genotype (GT) input. The default behaviour is to impute missing calls with the mean of the non-missing genotypes for the respective site. If four samples A, B, C and D had GT calls ```0/0```, ```0/1```, ```1/1``` and ```./.``` for a given site, these would encode for _homozygous ancestral_, _heterozygous_, _homozygous derived_ and _missing_, respectively. Internally (and in a TSV GT input file) they would be represented as ```0``` (_homozygous ancestral_), ```1``` (_heterozygous_), ```2``` (_homozygous derived_) and ```-1``` (_missing_). Since PCA algorithms do not handle missing data well, any site/variant with at least one missing GT call (encoded as ```./.``` or ```-1```) would be removed from a window if GT_MEAN_IMPUTE is set to ```False```. This has the advantage that only high quality variant calls are processed, and would be the preferred option in an ideal world. However, missing data is usually present even in high quality datasets, and with a growing number of samples, ever more sites will have at least a single sample with a missing call. Ultimately, this will often cause the majority of sites to be effectively removed from the analysis, even if 99% of individuals have high quality calls for these sites. For this reason, the default behaviour (```GT_MEAN_IMPUTE = True```) is to mean-impute missing genotype calls on the fly to prevent losing most of the information. Mean imputation is one of the simplest genotype imputation strategies and has limitations. In the above example, the mean of the non-missing calls (0 + 1 + 2)/3 = 1 would be filled in for the missing call. This allows to include variants despite missing genotype calls, but will cause samples with high missingness to be potentially misrepresented in the output. While mean imputation is a workaround and can produce acceptable results, we recommend to either impute high missingness datasets with a more sophisticated approach (e.g. with [Eagle2](https://alkesgroup.broadinstitute.org/Eagle/#x1-130004)) prior to running WinPCA, or to input genotype likelihoods (GL/PL, ```winpca pca``` option ```-v/--var_format```) to entirely circumvent the issue of missing variant calls.
 
 ```N_PREV_WINDOWS```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the auto polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. N_PREV_WINDOWS determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the auto polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. ```N_PREV_WINDOWS``` determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
 
 ```CHROMPLOT_W```, ```CHROMPLOT_H```, ```GENOMEPLOT_W ```, ```GENOMEPLOT_H```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Define the plot dimensions of the output (unit: pixels). For vectorized output (PDF, SVG) and HTML this can be used to alter the aspect ration and to control relative font size.
