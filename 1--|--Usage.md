@@ -11,7 +11,7 @@ See the below sections for a detailed explanation of the command line arguments 
 
 ![f_winpca_flowchart](https://github.com/user-attachments/assets/5197fd92-5e46-4b31-8aad-d7f0b364f100)
 
-**Overview of WinPCA modules and workflows**. The standard workflow for a single chromosome is indicated with solid black arrows. Optional operations (repolarization, flipping entire chromosomes or specific windows, supplying metadata for plotting) are shown as dotted black arrows. Separate runs for additional chromosomes as input for the ‘genomeplot’ module indicated by solid gray arrows. Output formats other than HTML or PDF may be specified by the user.
+**Overview of WinPCA modules and workflows**. The standard workflow for a single chromosome is indicated with solid black arrows. Optional operations (repolarization, flipping entire chromosomes or specific windows, supplying metadata for plotting) are shown as dotted black arrows. Separate runs for additional chromosomes as input for the ‘genomeplot’ module are indicated by solid gray arrows. Output formats other than HTML (e.g. PDF, PNG) may be specified by the user.
 
 <br>
 <br>
