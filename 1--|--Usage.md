@@ -80,7 +80,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ### optional arguments
 
 ```-c```/```--principal_component``` <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified by ```PCS``` in ```modules/config.py```.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified in ```PCS``` (```modules/config.py```).
 
 ```-p```/```--polarize```  [ auto ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('auto' or 'guide_samples').
@@ -108,8 +108,8 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 ```-w```/```--windows```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
 
-```-c```/```--principal_component``` [ 1 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip ('1', '2' or 'both').
+```-c```/```--principal_component``` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip. The default is to flip the first PC specified in ```PCS``` (```modules/config.py```).
 
 <br>
 <br>
@@ -117,7 +117,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 
 # 1.5 &nbsp;| &nbsp; ```winpca chromplot```
 
-Plot PC1, PC2, heterozygosity and per window stats for a specified input chromosome.
+Plot a principal component or heterozygosity (along with per window stats) for a specified input chromosome.
 
 ### positional arguments
 
@@ -130,7 +130,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 ### optional arguments
 
 ```-p```/```--plot_variable``` [ PC1 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot ('PC1', 'PC2' or 'het').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
 
 ```-m```/```--metadata```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
@@ -160,7 +160,7 @@ Plot PC1, PC2, heterozygosity and per window stats for a specified input chromos
 
 # 1.6 &nbsp;| &nbsp; ```winpca genomeplot```
 
-Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
+Plot a principal component or heterozygosity for multiple specified input chromosomes.
 
 ### positional arguments
 
@@ -172,8 +172,8 @@ Plot PC1, PC2 or heterozygosity for the specified input chromosomes.
 
 ### optional arguments
 
-```-p```/```--plot_variable``` [ PC1 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot ('PC1', 'PC2' or 'het').
+```-p```/```--plot_variable``` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
 
 ```-m```/```--metadata```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
