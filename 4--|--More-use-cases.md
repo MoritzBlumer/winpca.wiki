@@ -43,7 +43,7 @@ Since in this dataset PASS sites are not annotated as such in the filter column,
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca d2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000
+  winpca pca d2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000 --np
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
