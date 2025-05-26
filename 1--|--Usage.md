@@ -260,10 +260,10 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In most cases, PC1 will load the most interpretable axes of variation in windowed analyses. While WinPCA internally captures PCs 1-10, by default, output files are produced for PC1 and PC2 only. This behavior can be changed and any combination of available PCs (1-10) can be specified. E.g. ```[2, 4, 9]``` would generate output ```.tsv.gz``` files for PC2, PC4 and PC9. Other modules are also aware of this setting. ```winpca polarize``` will by default polarize all specified ```PCS``` while ```winpca flip```, ```winpca chromplot``` and ```winpca genomeplot``` will take the first specified one. ```PCS``` should not be changed during a single WinPCA analysis since modules subsequent to ```winpca pca``` rely on this setting to infer what data is available.
 
 ```PCANGSD_EM_EIG```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sets PCAngsd '-eig' parameter, which determines the number of eigenvectors used to model allele frequencies. ```PCANGSD_EM_EIG = 0``` activates automatic determination of eigenvectors (see [PCAngsd documentation](http://www.popgen.dk/software/index.php/PCAngsd)).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sets PCAngsd '-eig' parameter, which determines the number of eigenvectors used to model allele frequencies. Setting it to ```0``` disables iterative approach and the covariance matrix, similar to  automatic determination of eigenvectors (see [PCAngsd documentation](http://www.popgen.dk/software/index.php/PCAngsd)).
 
 ```PCANGSD_EM_ITER```<br>
-     # max EM iterations to perform (0 --> ngsTools like)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Determines the maximum number of EM iterations in the PCAngsd emPCA() function. Setting it to ```0``` means no iteration (see [PCAngsd documentation](http://www.popgen.dk/software/index.php/PCAngsd))
 
 ```GT_MIN_VAR_PER_W```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >20 variable sites often still provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further.
