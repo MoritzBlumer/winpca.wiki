@@ -88,6 +88,10 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```). The same samples can be specified multiple times which gives them more weight.
 
+<img width="800" alt="auto_polarization" src="https://github.com/user-attachments/assets/767fb85c-eb46-490c-ab6d-cba4b92997f1" />
+
+**Adaptive autopolarization.** Demonstration of the WinPCA default polarization method applied to chromosome 2L of the Anopheles dataset used in the tutorial.
+
 <br>
 <br>
 
