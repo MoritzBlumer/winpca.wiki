@@ -51,6 +51,8 @@ Have a look at the [VCF format specifications](https://samtools.github.io/hts-sp
 
 ## Windowed PCA
 
+The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig). Let's first have a look at the help text by typing ```winpca pca -h```:
+```
 usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t]
                   [--np] [--x]
                   <PREFIX> <VARIANT_FILE> <REGION>
