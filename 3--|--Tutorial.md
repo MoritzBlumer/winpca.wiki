@@ -190,19 +190,18 @@ Once all runs have completed without error, make sure that all expected output f
 
 While browsing the new output files, you may realize that the auto-polarization wasn't 100% effective, and a few regions, e.g. 44450000-59900000 and the entire chromosome 3L should be flipped. When browsing at higher resolution, a few smaller regions will come up. These can be fixed using the ```winpca flip```command. Let's look at the help menu first (```-h```):
 ```
-usage: winpca flip [-h] [-w] [--r] [-c] <PREFIX>
+usage: winpca flip [-h] [--r] [-w] [-c] <PREFIX>
 
 positional arguments:
   <PREFIX>              prefix for this WinPCA analysis
 
 options:
   -h, --help            show this help message and exit
-  -w, --windows     ​ ​ ​ ​ comma-separated list of positions (e.g. 100000) and/or regions (e.g. 100000-250000) to flip OR file with one position/region per line
-  --r, --reflect        set flag to reflect the entire chromosome, i.e. to flip all windows (--r/--reflect is applied independently from -w/--windows and they can be used
-                        together
-  -c, --principal_component 
-                        specify which PC to flip (e.g. "1", "2" or "both") [1]
-
+  --r, --reflect        set flag to reflect the entire chromosome, i.e. to flip all windows (--r/--reflect is
+                        applied independently from -w/--windows and they can be used together
+  -w, --windows     ​ ​ ​ ​ comma-separated list of positions (e.g. 100000) and/or regions (e.g.
+                        100000-250000) to flip OR file with one position/region per line
+  -c, --components  ​ ​ ​ ​ principal components to flip (default: first PC) [1]
 ```
 Again, we must provide the ```PREFIX``` to identify different runs, then we can use ```-w``` and ```--r``` to flip specific windows or entire chromosomes.
 
