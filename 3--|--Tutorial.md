@@ -51,9 +51,9 @@ Have a look at the [VCF format specifications](https://samtools.github.io/hts-sp
 
 ## Windowed PCA
 
-The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig). Let's first have a look at the help text by typing ```winpca pca -h```:
-```
-usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t] [--np] <PREFIX> <VARIANT_FILE> <REGION>
+usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t]
+                  [--np] [--x]
+                  <PREFIX> <VARIANT_FILE> <REGION>
 
 positional arguments:
   <PREFIX>              prefix for this WinPCA analysis
@@ -62,17 +62,26 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  -s, --samples     ​ ​ ​ ​ comma-separated list of samples OR file with one sample ID per line
+  -s, --samples     ​ ​ ​ ​ comma-separated list of samples OR file with one
+                        sample ID per line
   -w, --window_size 
                         window size in base pairs [1000000]
-  -i, --increment   ​ ​ ​ ​ step size in base pairs [10000]
+  -i, --increment   ​ ​ ​ ​ step size in base pairs [100000]
   -m, --min_maf     ​ ​ ​ ​ minor allele frequency threshold [0.01]
-  -p, --polarize    ​ ​ ​ ​ sign polarization strategy: auto,guide_samples or skip [auto]
+  -p, --polarize    ​ ​ ​ ​ sign polarization strategy: auto, guide_samples or
+                        skip [auto]
   -g, --guide_samples 
-                        one or more (comma-separated) samples to guide PC polarization (used only if "guide_samples" is selected for -p/--polarize)
-  -v, --var_format  ​ ​ ​ ​ variant format: GT, GL or PL (GL/PL invoke PCAngsd) [GT]
-  -t, --threads     ​ ​ ​ ​ number of threads (multi-threading is only available with PCAngsd, i.e. GL/PL) [2]
+                        one or more (comma-separated) samples to guide PC
+                        polarization (used only if "guide_samples" is selected for
+                        -p/--polarize)
+  -v, --var_format  ​ ​ ​ ​ variant format: GT, GL or PL (GL/PL invoke PCAngsd)
+                        [GT]
+  -t, --threads     ​ ​ ​ ​ number of threads (multi-threading is only
+                        available with PCAngsd, i.e. GL/PL) [2]
   --np                  disable VCF PASS filter (overrides modules/config.py)
+  --x                   use SNP count (not bp) for window size (-w) and increment
+                        (-i); automatically activates mean imputation and disables
+                        MAF filter
 ```
 
 We must specify at least a prefix for the output files, the path to the variant file and the region. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w``` and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
