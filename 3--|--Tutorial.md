@@ -66,7 +66,7 @@ options:
                         sample ID per line
   -w, --window_size 
                         window size in base pairs [1000000]
-  -i, --increment   ​ ​ ​ ​ step size in base pairs [100000]
+  -i, --increment   ​ ​ ​ ​ step size in base pairs [10000]
   -m, --min_maf     ​ ​ ​ ​ minor allele frequency threshold [0.01]
   -p, --polarize    ​ ​ ​ ​ sign polarization strategy: auto, guide_samples or
                         skip [auto]
@@ -107,23 +107,31 @@ anopheles.vcf.gz
 
 Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values.Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
 ```
-usage: winpca chromplot [-h] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r] <PREFIX> <REGION>
+usage: winpca chromplot [-h] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r]
+                        <PREFIX> <REGION>
 
 positional arguments:
-  <PREFIX>              prefix for this WinPCA analysis
-  <REGION>              genomic region in format "chrom:start-end"
+  <PREFIX>            prefix for this WinPCA analysis
+  <REGION>            genomic region in format "chrom:start-end"
 
 options:
-  -h, --help            show this help message and exit
-  -p, --plot_variable 
-                        specify what to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity (default: first specified PC) [1]
-  -m, --metadata    ​ ​ ​ ​ path to metadata TSV; first column must contain sample IDs, all other columns are used to annotate data in HTML plot
-  -g, --groups      ​ ​ ​ ​ metadata column for color-grouping (requires -m/--metadata)
-  -c, --colors      ​ ​ ​ ​ HEX codes (drop "#") for color groups; check documentation for formatting instructions (requires -g/--groups)
-  -i, --interval    ​ ​ ​ ​ plot every nth window (e.g. "5" --> every 5th window) [5]
-  -f, --format      ​ ​ ​ ​ output plot file format ("HTML", "PDF", "SVG" or "PNG"); specify a single one or a comma-separated list [{config.PLOT_FMT}]
-  --n, --numeric        set flag to apply a continuous color scale (requires numerical data for -g/--groups)
-  --r, --reverse        set flag to reverse the plotting order (requires -g/--groups)
+  -h, --help          show this help message and exit
+  -p, --plot_var  ​ ​ ​ ​ specify what to plot, e.g. "1" for PC 1 or "het" for
+                      SNP heterozygosity (default: first PC) [1]
+  -m, --metadata  ​ ​ ​ ​ path to metadata TSV; first column must contain
+                      sample IDs, all other columns are used to annotate data in
+                      HTML plot
+  -g, --groups    ​ ​ ​ ​ metadata column for color-grouping (requires
+                      -m/--metadata)
+  -c, --colors    ​ ​ ​ ​ HEX codes (drop "#"); check documentation for
+                      formatting instructions (requires -g/--groups)
+  -i, --interval  ​ ​ ​ ​ plot every nth window (e.g. "5" --> every 5th window)
+                      [5]
+  -f, --format    ​ ​ ​ ​ output plot format: HTML, PDF, SVG or PNG (can be a
+                      comma-separated list)
+  --n, --numeric      set flag to apply a continuous color scale (requires
+                      numerical data for -g/--groups)
+  --r, --reverse      set flag to reverse the plotting order (requires -g/--groups)
 ```
 
 To color individuals by population in the output plot, we will use the supplied metadata file, let's first check it out by typing ```head anopheles.metadata.tsv```:
