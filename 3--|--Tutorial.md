@@ -155,7 +155,8 @@ winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
 ```
 
 After successful completion, an HTML file should have been created (```2L.pc_1.html```). Let's open it in a web browser and have a look: 
-<img width="1755" alt="image" src="https://github.com/user-attachments/assets/4a0ed345-df12-42c1-8f7f-60000d8e53ff">
+<img width="1600" alt="winpca_tutorial_chromplot_pc1" src="https://github.com/user-attachments/assets/e0c355b2-0638-4600-975b-49032834a7cf" />
+
 Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by each individual. We can see what looks like a polymorphic [inversion](https://www.tandfonline.com/doi/pdf/10.1080/11250008509440343) at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sorting into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
 
 Let's have a look at the rate of heterozygosity along the genome next, which has already been calculated. We only need to adjusting the plotting prompt by specifying 'het' for the ```-p```argument:
@@ -163,7 +164,7 @@ Let's have a look at the rate of heterozygosity along the genome next, which has
 ```
 winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10 -p het
 ```
-<img width="1175" alt="image" src="https://github.com/user-attachments/assets/d13ab293-d55d-474f-8b11-45fabf9dba29">
+<img width="1600" alt="winpca_tutorial_chromplot_hetp" src="https://github.com/user-attachments/assets/134e2ee5-2113-4143-af28-b662922df4e0" />
 
 This time, we can see two bands in the inversion region – the individuals heterozygous for the two inversion haplotypes (i.e. the ones from the central band in the PC1 plot) are forming the top band. Since they combine two divergent haplotypes in the inversion region they carry more heterozygous sites! You can spot check this for a few samples IDs using the hover display in both plots.
 
