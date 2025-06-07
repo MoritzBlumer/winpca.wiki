@@ -182,7 +182,7 @@ while IFS= read -r LINE ; do
 done < <(cat anopheles.chrom_sizes.tsv)
 ```
 
-Once all runs have completed without error, make sure that all expected all output files are present (```ls -1```). 
+Once all runs have completed without error, make sure that all expected output files are present (```ls -1```). 
 
 <br>
 
