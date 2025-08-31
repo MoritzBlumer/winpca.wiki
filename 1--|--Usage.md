@@ -158,6 +158,9 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 ```--r```/```--reverse```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reverse plotting order (e.g. when plotting numeric data with --n/--numeric).
 
+```-l```/```--locations```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; path to locations TSV; 1st field being the sequence id, 2nd and 3rd the start and end coordinates and 4th (optional) a HEX code (default is #ff0000).
+
 <br>
 <br>
 
@@ -200,6 +203,9 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 ```--r```/```--reverse```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Reverse plotting order (e.g. when plotting numeric data with --n/--numeric).
+
+```-l```/```--locations```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; path to locations TSV; 1st field being the sequence id, 2nd and 3rd the start and end coordinates and 4th (optional) a HEX code (default is #ff0000).
 
 <br>
 <br>
