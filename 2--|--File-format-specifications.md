@@ -79,13 +79,24 @@ chr1    87602   0       18      174     0       39      255     0       75      
 <br>
 
 ## Metadata file (optional)
-A metadata file may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have a single header line with column names, and the first column must contain the same sample IDs used in the variant file. All information contained in the metadata file will be included as hover display items in HTML output plots. Thus, it may be in the interest of the user to limit metadata fields to relevant information to avoid overloading the hover display boxes (i.e. don't include long file paths). When specifying a metadata column name as group ```-g``` with one of the plotting functions, samples will be grouped by their value in that column and groups will share the same color in the output plot (colors and plotting order can be controlled with ```-c```).
+A metadata file ```-m/--metadata``` may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have a single header line with column names, and the first column must contain the same sample IDs used in the variant file. All information contained in the metadata file will be included as hover display items in HTML output plots. Thus, it may be in the interest of the user to limit metadata fields to relevant information to avoid overloading the hover display boxes (i.e. don't include long file paths). When specifying a metadata column name as group ```-g``` with one of the plotting functions, samples will be grouped by their value in that column and groups will share the same color in the output plot (colors and plotting order can be controlled with ```-c```).
 A metadata file for the three samples in the above exemplary variant files could look like this:
 ```
 sample_id   species     country   coverage
 ind_1       species_1   Spain     20X
 ind_2       species_2   Finland   22X
 ind_3       species_1   UK        18X
+``` 
+<br>
+
+## Locations file (optional)
+A locations file ```-l/--locations``` may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have no header line and three or four columns to specify (colored) genomic locations that will be highlighted as vertical lines or rectangles behind the main plot data. Column 1 specifies the sequence id (i.e. chromosome/contig name), columns 2 and 3 specify the start and end coordinates, respectively (they can be identical). HEX codes may be provided via the optional 4th column; otherwise, if only specifying coordinates, the default color (red/#ff0008) is used. Any column beyond the 4th will be ignored. Features are plotted at 40% opacity and can therefore overlap and still be visible. Any feature shorter than 0.1% of the visualized genomic region (e.g. single base pair coordinates) will be augmented to that width to ensure visibility. Coordinates are 1-based and fully-closed ([unlike BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)).
+
+A locations file could look like this:
+```
+2L   2000000    3000000    #121ec4
+2R   35198562   35198562   #1c8c38
+2R   30000000   40000000   #c45c12
 ``` 
 
 <br>
