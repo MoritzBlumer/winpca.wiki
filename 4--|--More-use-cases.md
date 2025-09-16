@@ -204,16 +204,16 @@ winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.meta
 
 <br/>
 
-## 4.3 &nbsp;| &nbsp; 291 cichlids
+## 4.3 &nbsp;| &nbsp; 290 cichlids
 **Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)**
 
 ### Download the VCF:
 ```
 # create a directory
-mkdir -p 291_cichlids
+mkdir -p 290_cichlids
 
 # fetch VCF
-wget -O 291_cichlids/cichlids.vcf.gz [**LINK**]
+wget -O 290_cichlids/cichlids.vcf.gz [**LINK**]
 ```
 
 ### Run windowed PCA chromosome-wise:
@@ -221,7 +221,7 @@ wget -O 291_cichlids/cichlids.vcf.gz [**LINK**]
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 291_cichlids/${CHROM} 291_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
+  winpca pca 290_cichlids/${CHROM} 290_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -230,22 +230,22 @@ done < <(cat aux/cichlids.chrom_sizes.tsv)
 GUIDE_SAMPLE=2021cicX11218981
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  winpca polarize 291_cichlids/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
+  winpca polarize 290_cichlids/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
 ### Flip specific windows/chromosomes:
 ```
-winpca flip 291_cichlids/chr1 --r -w 39500000-40650000
-winpca flip 291_cichlids/chr3 --r -w 500000-1700000,2750000-6950000,31800000-51800000 
-winpca flip 291_cichlids/chr5 --r  
-winpca flip 291_cichlids/chr7 --r  
-winpca flip 291_cichlids/chr9 --r
-winpca flip 291_cichlids/chr12 -w 37650000-38100000
-winpca flip 291_cichlids/chr10 --r
-winpca flip d291_cichlids/chr14 -w 34150000-34850000 
-winpca flip 291_cichlids/chr19 --r  -w 27650000-30350000
-winpca flip 291_cichlids/chr20 --r  
+winpca flip 290_cichlids/chr1 --r -w 39500000-40650000
+winpca flip 290_cichlids/chr3 --r -w 500000-1700000,2750000-6950000,31800000-51800000 
+winpca flip 290_cichlids/chr5 --r  
+winpca flip 290_cichlids/chr7 --r  
+winpca flip 290_cichlids/chr9 --r
+winpca flip 290_cichlids/chr12 -w 37650000-38100000
+winpca flip 290_cichlids/chr10 --r
+winpca flip 290_cichlids/chr14 -w 34150000-34850000 
+winpca flip 290_cichlids/chr19 --r  -w 27650000-30350000
+winpca flip 290_cichlids/chr20 --r  
 ```
 
 ### Plot chromosome-wise:
@@ -257,7 +257,7 @@ COLORS='F3:7a7a7a,F2:ababab,F1:5a7ce8,G0_F:f08018,G0_M:109410'
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca chromplot 291_cichlids/chr${CHROM} chr${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+  winpca chromplot 290_cichlids/chr${CHROM} chr${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -267,7 +267,7 @@ done < <(cat aux/cichlids.chrom_sizes.tsv)
 CHROMS=$(cut -f1 aux/cichlids.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
 
 # plot
-winpca genomeplot 291_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
+winpca genomeplot 290_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
 ```
 
 <br/>
