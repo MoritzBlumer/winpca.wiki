@@ -34,6 +34,9 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ### optional arguments
 
+```-t```/```--threads``` [ 6 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
+
 ```-s```/```--samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sample IDs to include in the analysis. IDs must be present in the specified variant file. Accepts either a comma-separated list (without white spaces) or a file with one sample ID per line. Provided sample IDs must be unique (no duplicate IDs).
 
@@ -54,9 +57,6 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ```-v```/```--var_format``` [ GT ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Variant format ('GT', 'GL' or 'PL'). GL/PL invoke PCAngsd for principal component analysis.
-
-```-t```/```--threads``` [ 6 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```--np```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable the VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```modules/config.py```).
@@ -133,6 +133,9 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 
 ### optional arguments
 
+```-t```/```--threads``` [ 6 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
+
 ```-p```/```--plot_variable``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
 
@@ -178,6 +181,9 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ````RUN ID```s determines plotting order.
 
 ### optional arguments
+
+```-t```/```--threads``` [ 6 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```-p```/```--plot_variable``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
