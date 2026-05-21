@@ -64,6 +64,7 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
+  -t, --threads     ​ ​ ​ ​ limit the number of worker threads [6]
   -s, --samples     ​ ​ ​ ​ comma-separated list of samples OR file with one
                         sample ID per line
   -w, --window_size 
@@ -78,8 +79,6 @@ options:
                         -p/--polarize)
   -v, --var_format  ​ ​ ​ ​ variant format: GT, GL or PL (GL/PL invoke PCAngsd)
                         [GT]
-  -t, --threads     ​ ​ ​ ​ number of threads (multi-threading is only
-                        available with PCAngsd, i.e. GL/PL) [2]
   --np                  disable VCF PASS filter (overrides modules/config.py)
   --x                   use SNP count (not bp) for window size (-w) and increment
                         (-i); automatically activates mean imputation and disables
@@ -118,6 +117,7 @@ positional arguments:
 
 options:
   -h, --help          show this help message and exit
+  -t, --threads     ​ ​ ​ ​ limit the number of worker threads [6]
   -p, --plot_var  ​ ​ ​ ​ specify what to plot, e.g. "1" for PC 1 or "het" for
                       SNP heterozygosity (default: first PC) [1]
   -m, --metadata  ​ ​ ​ ​ path to metadata TSV; first column must contain
