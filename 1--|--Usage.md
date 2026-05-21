@@ -55,8 +55,8 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-v```/```--var_format``` [ GT ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Variant format ('GT', 'GL' or 'PL'). GL/PL invoke PCAngsd for principal component analysis.
 
-```-t```/```--threads``` [ 2 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Number of threads. Multithreading is only used when by PCAngsd, i.e. when providing GL/PL variants.
+```-t```/```--threads``` [ 6 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```--np```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable the VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```modules/config.py```).
