@@ -120,7 +120,7 @@ Read PC data from multiple chromosome runs and orient them consistently. Overwri
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosome runs to be oriented.
 
 ```RUN IDs```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ```RUN ID```s determines plotting order.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs.
 
 ### optional arguments
 
@@ -251,7 +251,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 # 1.8 &nbsp;| &nbsp; ```config.py```
 
-[Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2025-05-26) config looks like this:
+[Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2026-10-09, v1.3) config looks like this:
 ```
 '''
 Configuration.
@@ -293,7 +293,7 @@ GT_MEAN_IMPUTE = True      # mean-impute missing genotypes
 PROC_TRAIL_TRUNC_W = True  # process truncated trailing window if present
 
 # polarize
-N_PREV_WINDOWS = 5         # # of previous windows to use for polarization
+N_PREV_WINDOWS = 5         # # of previous windows used in adaptive polarization
 N_DRAWS_LOCAL = 10         # # of draws of 64 individuals in local ML model
 FLIP_THRESHOLD_LOCAL = 0.5 # threshold to trigger sign flip in local ML model
 WEIGHTS_LOCAL_PATH = \
@@ -341,8 +341,20 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sometimes variants are left between the end of the last window and the end of the specified ```<REGION>``` (```winpca pca```) but there is not enough space (or variants in ```--x```mode) to fit another window. The setting determines whether such a "truncated trailing window" is processed or ignored. 
 
 ```N_PREV_WINDOWS```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the auto polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. ```N_PREV_WINDOWS``` determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects only the adaptive polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. ```N_PREV_WINDOWS``` determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
+
+```N_DRAWS_LOCAL```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model only. The model always processes 64 samples at a time and is run ```N_DRAWS_LOCAL``` times, each time on a different random draw of 64 samples. If a dataset contains fewer than 64 samples, samples are drawn more than once. Larger values can make results more robust at the cost of longer run times.
+
+```FLIP_THRESHOLD_LOCAL```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model only. For each pair of adjacent windows, the local machine-learning model estimates the probability that their signs disagree. If this probability exceeds ```FLIP_THRESHOLD_LOCAL```, the sign of all windows to the right is flipped. The default is ```0.5``` and recommended.
+
+```WEIGHTS_LOCAL_PATH```, ```WEIGHTS_GLOBAL_PATH```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Paths to the trained weights of the local and global machine-learning polarization models, relative to the WinPCA installation directory.
+
+```EPSILON```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Small number that is added in internal calculations (polarization and orientation) to prevent division by zero.
 
 ```CHROMPLOT_W```, ```CHROMPLOT_H```, ```GENOMEPLOT_W ```, ```GENOMEPLOT_H```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Define the plot dimensions of the output (unit: pixels). For vectorized output (PDF, SVG) and HTML this can be used to alter the aspect ration and to control relative font size.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Define the plot dimensions of the output (unit: pixels). For vectorized output (PDF, SVG) and HTML this can be used to alter the aspect ratio and to control relative font size.
 
