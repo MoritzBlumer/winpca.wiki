@@ -58,7 +58,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Minor allele frequency threshold.
 
 ```-p```/```--polarize```  [ global ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('global', 'local', 'adaptive' , 'guide_samples' or 'skip').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('global', 'local', 'adaptive', 'guide_samples' or 'skip').
 
 ```-q```/```--query_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of sample IDs or a file with one sample ID per line. These samples are projected onto the PC space computed from the remaining samples (rather than being used to compute it). Query samples must be a subset of the input samples. Only supported for GT input.
@@ -198,7 +198,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 ```-t```/```--threads``` [ 4 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
-```-p```/```--plot_variable``` <br>
+```-p```/```--plot_var``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```config.py```).
 
 ```-m```/```--metadata```<br>
@@ -211,7 +211,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
 
 ```-i```/```--interval``` [ 5 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG'). Can also be a comma-separated list to produce the same plot in more than one format, e.g. 'HTML,PDF'.
