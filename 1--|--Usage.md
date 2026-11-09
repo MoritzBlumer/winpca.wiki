@@ -147,10 +147,10 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 
 ### optional arguments
 
-```-t```/```--threads``` [ 6 ]<br>
+```-t```/```--threads``` [ 4 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
-```-p```/```--plot_variable``` <br>
+```-p```/```--plot_var``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
 
 ```-m```/```--metadata```<br>
@@ -161,10 +161,9 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 
 ```-c```/```--colors```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
-''
 
 ```-i```/```--interval``` [ 5 ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option reduces plot file size and execution time.
 
 ```-f```/```--format``` [ HTML ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output plot file format ('HTML', 'PDF', 'SVG' or 'PNG'). Can also be a comma-separated list to produce the same plot in more than one format, e.g. 'HTML,PDF'.
@@ -192,11 +191,11 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosomes runs to be included in genome-wide plot.
 
 ```RUN IDs```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ````RUN ID```s determines plotting order.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ```RUN ID```s determines plotting order.
 
 ### optional arguments
 
-```-t```/```--threads``` [ 6 ]<br>
+```-t```/```--threads``` [ 4 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```-p```/```--plot_variable``` <br>
@@ -210,7 +209,6 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 ```-c```/```--colors```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HEX codes (do not include '#') to use for color groups specified by ```-g```/```--groups```. Must include all values present in the specified metadata column and formatted like: 'group_1:ff1100,group_2:0008ff,group_3:129c00' (these are example group names and HEX codes).
-''
 
 ```-i```/```--interval``` [ 5 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If set, only plot values for every nth window (10 --> 10th). This option is to reduces plot file size and execution time.
