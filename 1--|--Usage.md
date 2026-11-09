@@ -110,7 +110,28 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 <br>
 
 
-# 1.4 &nbsp;| &nbsp; ```winpca flip```
+# 1.4 &nbsp;| &nbsp; ```winpca orient```
+
+Read PC data from multiple chromosome runs and orient them consistently. Overwrites input data.
+
+### positional arguments
+
+```RUN PREFIX```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosome runs to be oriented.
+
+```RUN IDs```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ```RUN ID```s determines plotting order.
+
+### optional arguments
+
+```-c```/```--components``` [ 1,2 ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of principal components to orient. The default is to orient all PCs specified in ```PCS``` (```config.py```). Each PC is oriented independently.
+
+<br>
+<br>
+
+
+# 1.5 &nbsp;| &nbsp; ```winpca flip```
 
 Flip/reflect windowed PC data from a previous run (multiply values by -1). Overwrites input data. 
 
@@ -133,7 +154,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 <br>
 
 
-# 1.5 &nbsp;| &nbsp; ```winpca chromplot```
+# 1.6 &nbsp;| &nbsp; ```winpca chromplot```
 
 Plot a principal component or heterozygosity (along with per window stats) for a specified input chromosome.
 
@@ -181,7 +202,7 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 <br>
 
 
-# 1.6 &nbsp;| &nbsp; ```winpca genomeplot```
+# 1.7 &nbsp;| &nbsp; ```winpca genomeplot```
 
 Plot a principal component or heterozygosity for multiple specified input chromosomes.
 
@@ -228,7 +249,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 <br>
 <br>
 
-# 1.7 &nbsp;| &nbsp; ```config.py```
+# 1.8 &nbsp;| &nbsp; ```config.py```
 
 [Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2025-05-26) config looks like this:
 ```
@@ -244,11 +265,12 @@ Configuration.
 VAR_FMT = 'GT'             # variant type (one of 'GT', 'GL', 'PL')
 MIN_MAF = 0.01             # minor allele frequency threshold per window
 W_SIZE = 1000000           # window size in bp
-W_STEP = 100000            # step size in bp
-N_THREADS = 6              # # of threads
+W_STEP = 10000             # step size in bp
+N_THREADS = 4              # # of threads
 
 # winpca polarize
-POL_MODE = 'auto'          # polarization mode ('auto' or 'guide_samples')
+POL_MODE = 'global'        # polarization mode ('adaptive', 'guide_samples',
+                           # 'local' or 'global')
 
 # chromplot + genomeplot
 PLOT_FMT = 'HTML'          # output  format (one of 'HTML', 'PDF', 'SVG', 'PNG)
@@ -264,7 +286,7 @@ PCS = [1, 2]               # PCs to output
 PCANGSD_EM_EIG = 2         # sets PCAngsd '-eig' parameter (should be >= PCS)
 PCANGSD_EM_ITER = 100      # max EM iterations to perform (0 --> ngsTools like)
 GT_MIN_VAR_PER_W = 20      # min # of variants per window
-GL_PL_MIN_VAR_PER_W = 100  # min # of variants per window
+GL_PL_MIN_VAR_PER_W = 25   # min # of variants per window
 VCF_PASS_FILTER = True     # include only PASS sites (disable with --np)
 SKIP_MONOMORPHIC = True    # skip invariant sites (uninformative for PCA)
 GT_MEAN_IMPUTE = True      # mean-impute missing genotypes
@@ -272,17 +294,24 @@ PROC_TRAIL_TRUNC_W = True  # process truncated trailing window if present
 
 # polarize
 N_PREV_WINDOWS = 5         # # of previous windows to use for polarization
+N_DRAWS_LOCAL = 10         # # of draws of 64 individuals in local ML model
+FLIP_THRESHOLD_LOCAL = 0.5 # threshold to trigger sign flip in local ML model
+WEIGHTS_LOCAL_PATH = \
+  'ml_weights/local.npz'   # local ML model weights
+WEIGHTS_GLOBAL_PATH = \
+  'ml_weights/global.npz'  # global ML model weights
+EPSILON = 1e-12            # small value preventing division-by-zero errors
 
 # chromplot
 CHROMPLOT_W = 1200         # plot width in pixels
 CHROMPLOT_H = 500          # plot height in pixels
 
 # genomeplot
-GENOMEPLOT_W = 12000       # plot width in pixels
-GENOMEPLOT_H = 5000        # plot height in pixels
+GENOMEPLOT_W = 1200        # plot width in pixels
+GENOMEPLOT_H = 500         # plot height in pixels
 ```
 
-While the parameters in the DEFAULTS section are all command line options and explained above, the SETTING section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
+While the parameters in the DEFAULTS section are all command line options and explained above, the SETTINGS section contains additional parameter settings that determine the behaviour of the program, and they may be adjusted if appropriate.
 
 ```PCS```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In most cases, PC1 will load the most interpretable axes of variation in windowed analyses. While WinPCA internally captures PCs 1-10, by default, output files are produced for PC1 and PC2 only. This behavior can be changed and any combination of available PCs (1-10) can be specified. E.g. ```[2, 4, 9]``` would generate output ```.tsv.gz``` files for PC2, PC4 and PC9. Other modules are also aware of this setting. ```winpca polarize``` will by default polarize all specified ```PCS``` while ```winpca flip```, ```winpca chromplot``` and ```winpca genomeplot``` will take the first specified one. ```PCS``` should not be changed during a single WinPCA analysis since modules subsequent to ```winpca pca``` rely on this setting to infer what data is available.
