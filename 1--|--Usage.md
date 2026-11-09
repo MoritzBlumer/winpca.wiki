@@ -251,7 +251,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 # 1.8 &nbsp;| &nbsp; ```config.py```
 
-[Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2026-10-09, v1.3) config looks like this:
+[Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2026-11-09, v1.3) config looks like this:
 ```
 '''
 Configuration.
@@ -344,10 +344,10 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects only the adaptive polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. ```N_PREV_WINDOWS``` determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
 
 ```N_DRAWS_LOCAL```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model only. The model always processes 64 samples at a time and is run ```N_DRAWS_LOCAL``` times, each time on a different random draw of 64 samples. If a dataset contains fewer than 64 samples, samples are drawn more than once. Larger values can make results more robust at the cost of longer run times.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model. The model always processes 64 samples at a time and is run ```N_DRAWS_LOCAL``` times, each time on a different random draw of 64 samples. If a dataset contains fewer than 64 samples, samples are drawn more than once. Larger values can make results more robust at the cost of longer run times.
 
 ```FLIP_THRESHOLD_LOCAL```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model only. For each pair of adjacent windows, the local machine-learning model estimates the probability that their signs disagree. If this probability exceeds ```FLIP_THRESHOLD_LOCAL```, the sign of all windows to the right is flipped. The default is ```0.5``` and recommended.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects the local machine-learning polarization model. For each pair of adjacent windows, the local machine-learning model estimates the probability that their signs disagree. If this probability exceeds ```FLIP_THRESHOLD_LOCAL```, the sign of all windows to the right is flipped. The default is ```0.5``` and recommended.
 
 ```WEIGHTS_LOCAL_PATH```, ```WEIGHTS_GLOBAL_PATH```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Paths to the trained weights of the local and global machine-learning polarization models, relative to the WinPCA installation directory.
