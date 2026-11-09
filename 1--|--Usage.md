@@ -14,7 +14,7 @@ See the below sections for a detailed explanation of the command line arguments 
 
 <br>
 
-<img width="392" height="365" alt="f_winpca_flowchart" src="https://github.com/user-attachments/assets/6f352592-40b7-4f45-88a8-da08b1017869" />
+<img width="600" height="500" alt="f_winpca_flowchart" src="https://github.com/user-attachments/assets/db280145-7d60-4c7a-8150-b7b253f26bfc" />
 
 
 
