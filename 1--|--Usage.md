@@ -7,7 +7,7 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 - ```winpca polarize``` harmonizes the signs of the windows' PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). 
 - ```winpca orient``` reads multiple chromosomal winpca runs and orients them consistently by flipping the sign of entire chromosomes
 - (If automatic polarization or orientation fails, ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows to correct errors.)
-- ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots or principal components which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome
+- ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots of principal components which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome
 - ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes. 
 
 See the below sections for a detailed explanation of the command line arguments for each method. The final section describes the WinPCA config file, which allows for some additional adjustments that can't be directly controlled through the command line.
@@ -42,7 +42,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ### optional arguments
 
-```-t```/```--threads``` [ 6 ]<br>
+```-t```/```--threads``` [ 4 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```-s```/```--samples```<br>
@@ -57,8 +57,11 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 ```-m```/```--min_maf``` [ 0.01 ]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Minor allele frequency threshold.
 
-```-p```/```--polarize```  [ auto ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('auto', 'guide_samples' or 'skip').
+```-p```/```--polarize```  [ global ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('global', 'local, 'adaptive' , 'guide_samples' or 'skip').
+
+```-q```/```--query_samples```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of sample IDs or a file with one sample ID per line. These samples are projected onto the PC space computed from the remaining samples (rather than being used to compute it). Query samples must be a subset of the input samples. Only supported for GT input.
 
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```). The same samples can be specified multiple times which gives them more weight.
@@ -67,7 +70,10 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Variant format ('GT', 'GL' or 'PL'). GL/PL invoke PCAngsd for principal component analysis.
 
 ```--np```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable the VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```modules/config.py```).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "no pass filter": set this flag to disable the VCF PASS filter (overrides ```VCF_PASS_FILTER``` in ```config.py```).
+
+```--wp```<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Report the positions of all variants retained per window (i.e. all variants that passed filtering and went into the PCA) in an additional ```win_pos``` column in the per window stats output.
 
 ```--x```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Use SNP count (not bp) for window size (-w) and increment (-i). This automatically activates mean imputation and disables the MAF filter. Effectively this means that window size is variable but the number of SNPs is constant.
@@ -78,7 +84,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 # 1.3 &nbsp;| &nbsp; ```winpca polarize```
 
-(Re)-polarize windowed PC data from a previous run. Overwrites input data.
+(Re)-polarize windowed PC data from a previous run. Overwrites input data with (re-)polarized data.
 
 ### positional arguments
 
@@ -87,11 +93,11 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ### optional arguments
 
-```-c```/```--principal_component``` <br>
+```-c```/```--cmoponents``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified in ```PCS``` (```modules/config.py```).
 
-```-p```/```--polarize```  [ auto ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('auto' or 'guide_samples').
+```-p```/```--polarize```  [ global ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy: 'global' (default; machine-learning model that ensures long-range consistency along the chromosome), 'local' (machine-learning model that ensures local consistency), 'adaptive' (default method of previous WinPCA versions, see [WinPCA paper](https://academic.oup.com/bioinformatics/article/41/10/btaf529/8261369) or 'guide_samples' (which uses only the samples specified under ```-g```/```--guide_samples``` for polarization).
 
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```). The same samples can be specified multiple times which gives them more weight.
@@ -120,7 +126,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 ```-w```/```--windows```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
 
-```-c```/```--principal_component``` <br>
+```-c```/```--components``` <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip. The default is to flip the first PC specified in ```PCS``` (```modules/config.py```).
 
 <br>
