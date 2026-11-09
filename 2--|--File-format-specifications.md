@@ -107,7 +107,7 @@ A locations file could look like this:
 <br>
 
 ## _Per sample data_ files
-Four files containing _per-sample data_: ```{prefix}.pc_1.tsv.gz``` contains _per sample_ PC 1 values, ```{prefix}.pc_2.tsv.gz``` contains PC 2 values , ```{prefix}.hets.tsv.gz``` contains the number of heterozygous sites per window and ```{prefix}.miss.tsv.gz``` contains the number of missing variants per window. They all have the same format where rows are the genomic position (=midpoint of the window) and columns are individual samples.
+Three files containing _per-sample data_: ```{prefix}.pc_1.tsv.gz``` contains _per sample_ PC 1 values, ```{prefix}.pc_2.tsv.gz``` contains PC 2 values , ```{prefix}.hetp.tsv.gz``` contains SNP heterozygosity, i.e. the proportion of heterozygous genotype calls among all variants in the window (GT input only). They all have the same format where rows are the genomic position (=midpoint of the window) and columns are individual samples.
 
 _Example of a per sample file:_ ```{prefix}.pc_1.tsv.gz```:
 ```
@@ -125,19 +125,19 @@ pos       ind_1     ind_2    ind_3   [...]
 <br>
 
 ## _Window stats_ file
-One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 16 columns: (1) window midpoint/pos, (2) window index, (3) window start position, (4) window stop position, (5) the number of included variants, (6-16) the percentage of variance explained by PC1 to PC10.
+One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 18 columns: (1) window midpoint/pos, (2) window index, (3) window start position, (4) window stop position, (5) window size, (6) the number of variants passing the MAF filter (7) (8) the number of variants removed due to missingness [only if GT_MEAN_IMPUTE = False], (9-18) the percentage of variance explained by PC1 to PC10. With ```--wp```, a 19th column lists the positions of all variants used in each window.
 
-_Example of _window stats_ file:_ ```{prefix}.stat.tsv.gz```:
+_Example of _window stats_ file:_ ```{prefix}.stat.tsv.gz``` (```--wp```):
 ```
-pos       w_idx   w_start   w_stop   w_size     n_var   pc_1_ve   pc_2_ve   [...]   pc_9_ve	pc_10_ve
-500000    0       1         1000000   1000000   27      41.72     20.59     [...]   0.62	0.47
-600000    1       100001    1100000   1000000   28      40.72     20.37     [...]   0.61	0.5
-700000    2       200001    1200000   1000000   29      36.27     24.52     [...]   0.62	0.51
-800000    3       300001    1300000   1000000   28      38.37     23.67     [...]   0.58	0.47
-900000    4       400001    1400000   1000000   35      50.78     18.24     [...]   0.46	0.38
-1000000   5       500001    1500000   1000000   39      52.84     23.57     [...]   0.29	0.22
-1100000   6       600001    1600000   1000000   52      58.44     29.16     [...]   0.18	0.13
-1200000   7       700001    1700000   1000000   50      64.61     27.41     [...]   0.17	0.1
+pos       w_idx   w_start   w_stop    w_size    n_var   n_drop_maf   n_drop_miss   pc_1_ve   pc_2_ve   [...]   pc_9_ve   pc_10_ve   win_pos
+500000    0       1         1000000   1000000   27      3            0             41.72     20.59     [...]   0.62      0.47       22133,48210,69964,70381,[...]
+600000    1       100001    1100000   1000000   28      3            0             40.72     20.37     [...]   0.61      0.5        104577,118342,131906,[...]
+700000    2       200001    1200000   1000000   29      2            0             36.27     24.52     [...]   0.62      0.51       203318,229651,241087,[...]
+800000    3       300001    1300000   1000000   28      4            0             38.37     23.67     [...]   0.58      0.47       301442,317905,350218,[...]
+900000    4       400001    1400000   1000000   35      2            0             50.78     18.24     [...]   0.46      0.38       402796,415530,436671,[...]
+1000000   5       500001    1500000   1000000   39      3            0             52.84     23.57     [...]   0.29      0.22       506114,521873,548302,[...]
+1100000   6       600001    1600000   1000000   52      5            0             58.44     29.16     [...]   0.18      0.13       600958,612407,633120,[...]
+1200000   7       700001    1700000   1000000   50      4            0             64.61     27.41     [...]   0.17      0.1        701283,724519,739804,[...]
 [...]
 ```
 
