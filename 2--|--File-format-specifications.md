@@ -3,7 +3,7 @@
 <br>
 
 ## VCF
-Please adhere to the latest [official specifications for VCF format](https://samtools.github.io/hts-specs/). The last header line is used to infer sample IDs. Fields 1 and 2 are expected to be chromosome and position. The genotype field is expected to contain GT-formatted genotypes for ```winpca pca```, or GL- or PL-formatted genotype likelihoods for ```winpca pcangsd```. VCF files files may be gzip/bgzip compressed. For orientation on how to generate a VCF, consider using our [Snakemake workflow](https://github.com/bef22/alignment_snakemake).
+Please adhere to the latest [official specifications for VCF format](https://samtools.github.io/hts-specs/). The last header line is used to infer sample IDs. Fields 1 and 2 are expected to be chromosome and position. The genotype field is expected to contain GT-formatted genotypes or GL/PL-formatted genotype likelihoods. VCF files may be gzip/bgzip compressed. For orientation on how to generate a VCF, consider using our [Snakemake workflow](https://github.com/bef22/alignment_snakemake).
 
 _Example of a VCF file with GT and PL fields:_
 ```
@@ -90,7 +90,7 @@ ind_3       species_1   UK        18X
 <br>
 
 ## Locations file (optional)
-A locations file ```-l/--locations``` may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have no header line and three or four columns to specify (colored) genomic locations that will be highlighted as vertical lines or rectangles behind the main plot data. Column 1 specifies the sequence id (i.e. chromosome/contig name), columns 2 and 3 specify the start and end coordinates, respectively (they can be identical). HEX codes may be provided via the optional 4th column; otherwise, if only specifying coordinates, the default color (red/#ff0008) is used. Any column beyond the 4th will be ignored. Features are plotted at 40% opacity and can therefore overlap and still be visible. Any feature shorter than 0.1% of the visualized genomic region (e.g. single base pair coordinates) will be augmented to that width to ensure visibility. Coordinates are 1-based and fully-closed ([unlike BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)).
+A locations file ```-l/--locations``` may be specified with the ```winpca chromplot``` or ```winpca genomeplot``` subcommands. The file is expected to have no header line and three or four columns to specify (colored) genomic locations that will be highlighted as vertical lines or rectangles behind the main plot data. Column 1 specifies the sequence id (i.e. chromosome/contig name), columns 2 and 3 specify the start and end coordinates, respectively (they can be identical). HEX codes may be provided via the optional 4th column; otherwise, if only specifying coordinates, the default color (red/#ff0000) is used. Any column beyond the 4th will be ignored. Features are plotted at 40% opacity and can therefore overlap and still be visible. Any feature shorter than 0.1% of the visualized genomic region (e.g. single base pair coordinates) will be augmented to that width to ensure visibility. Coordinates are 1-based and fully-closed ([unlike BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)).
 
 A locations file could look like this:
 ```
@@ -103,11 +103,11 @@ A locations file could look like this:
 
 # 2.2 &nbsp;| &nbsp; Output files
 
-```winpca``` generates two types of tab-separated data files per run: _window stats_ and _per-sample data_ files. Additionally, plots in HTML and/or PDF format can be generated with ```winpca chromplot``` and ```winpca genomeplot```.
+```winpca``` generates two types of tab-separated data files per run: _window stats_ and _per-sample data_ files. Additionally, plots in HTML (interactive), PDF, SVG or PNG format can be generated with ```winpca chromplot``` and ```winpca genomeplot```.
 <br>
 
 ## _Per sample data_ files
-Three files containing _per-sample data_: ```{prefix}.pc_1.tsv.gz``` contains _per sample_ PC 1 values, ```{prefix}.pc_2.tsv.gz``` contains PC 2 values , ```{prefix}.hetp.tsv.gz``` contains SNP heterozygosity, i.e. the proportion of heterozygous genotype calls among all variants in the window (GT input only). They all have the same format where rows are the genomic position (=midpoint of the window) and columns are individual samples.
+Three files containing _per-sample data_: ```{prefix}.pc_1.tsv.gz``` contains _per sample_ PC 1 values, ```{prefix}.pc_2.tsv.gz``` contains PC 2 values, ```{prefix}.hetp.tsv.gz``` contains SNP heterozygosity, i.e. the proportion of heterozygous genotype calls among all variants in the window (GT input only). They all have the same format where rows are the genomic position (=midpoint of the window) and columns are individual samples.
 
 _Example of a per sample file:_ ```{prefix}.pc_1.tsv.gz```:
 ```
@@ -125,7 +125,7 @@ pos       ind_1     ind_2    ind_3   [...]
 <br>
 
 ## _Window stats_ file
-One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 18 columns: (1) window midpoint/pos, (2) window index, (3) window start position, (4) window stop position, (5) window size, (6) the number of variants passing the MAF filter (7) (8) the number of variants removed due to missingness [only if GT_MEAN_IMPUTE = False], (9-18) the percentage of variance explained by PC1 to PC10. With ```--wp```, a 19th column lists the positions of all variants used in each window.
+One _window stats_ file is created for each run, called ```{prefix}.stat.tsv.gz```. It contains 18 columns: (1) window midpoint/pos, (2) window index, (3) window start position, (4) window stop position, (5) window size, (6) the number of variants passing the MAF filter (7) the number of variants removed by the MAF filter, (8) the number of variants removed due to missingness [only if GT_MEAN_IMPUTE = False], (9-18) the percentage of variance explained by PC1 to PC10. With ```--wp```, a 19th column lists the positions of all variants used in each window.
 
 _Example of _window stats_ file:_ ```{prefix}.stat.tsv.gz``` (```--wp```):
 ```
