@@ -7,7 +7,7 @@ Methods are invoked by typing ```winpca {method}```. A manual page for each meth
 - ```winpca polarize``` harmonizes the signs of the windows' PCs along a chromosome (by default, it is invoked by ```winpca pca``` but it can also be applied independently). 
 - ```winpca orient``` reads multiple chromosomal winpca runs and orients them consistently by flipping the sign of entire chromosomes
 - (If automatic polarization or orientation fails, ```winpca flip``` can reflect PC sign for an entire chromosome, or for specific windows to correct errors.)
-- ```winpca chromplot``` takes existing results from a ```winpca```run and (with [plotly](https://plotly.com/python/)) creates interactive plots of principal components which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome
+- ```winpca chromplot``` takes existing results from a ```winpca``` run and (with [plotly](https://plotly.com/python/)) creates interactive plots of principal components which can be optionally annotated with metadata (e.g. sampling location, sequencing depth, ...) for a single chromosome
 - ```winpca genomeplot``` similarly generates a compound plot for multiple input chromosomes. 
 
 See the below sections for a detailed explanation of the command line arguments for each method. The final section describes the WinPCA config file, which allows for some additional adjustments that can't be directly controlled through the command line.
@@ -58,7 +58,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Minor allele frequency threshold.
 
 ```-p```/```--polarize```  [ global ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('global', 'local, 'adaptive' , 'guide_samples' or 'skip').
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy to be applied across all windows ('global', 'local', 'adaptive' , 'guide_samples' or 'skip').
 
 ```-q```/```--query_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of sample IDs or a file with one sample ID per line. These samples are projected onto the PC space computed from the remaining samples (rather than being used to compute it). Query samples must be a subset of the input samples. Only supported for GT input.
@@ -93,18 +93,18 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 ### optional arguments
 
-```-c```/```--cmoponents``` <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified in ```PCS``` (```modules/config.py```).
+```-c```/```--components``` <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which principal component(s) to re-polarize. The default is to polarize all PCs specified in ```PCS``` (```config.py```).
 
 ```-p```/```--polarize```  [ global ]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy: 'global' (default; machine-learning model that ensures long-range consistency along the chromosome), 'local' (machine-learning model that ensures local consistency), 'adaptive' (default method of previous WinPCA versions, see [WinPCA paper](https://academic.oup.com/bioinformatics/article/41/10/btaf529/8261369) or 'guide_samples' (which uses only the samples specified under ```-g```/```--guide_samples``` for polarization).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sign polarization strategy: 'global' (default; machine-learning model that ensures long-range consistency along the chromosome), 'local' (machine-learning model that ensures local consistency), 'adaptive' (default method of previous WinPCA versions, see [WinPCA paper](https://academic.oup.com/bioinformatics/article/41/10/btaf529/8261369)) or 'guide_samples' (which uses only the samples specified under ```-g```/```--guide_samples``` for polarization).
 
 ```-g```/```--guide_samples```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; One or more (-> comma-separated list) sample IDs to be used to guide PC sign polarization (applies only if 'guide_samples' is selected for ```-p```/```--polarize```). The same samples can be specified multiple times which gives them more weight.
 
 <img width="800" alt="auto_polarization" src="https://github.com/user-attachments/assets/767fb85c-eb46-490c-ab6d-cba4b92997f1" />
 
-**Adaptive autopolarization.** Demonstration of the WinPCA default polarization method applied to chromosome 2L of the Anopheles dataset used in the tutorial.
+**Automatic sign polarization.** Demonstration of the WinPCA default polarization method applied to chromosome 2L of the _Anopheles_ dataset used in the tutorial.
 
 <br>
 <br>
@@ -127,7 +127,7 @@ Flip/reflect windowed PC data from a previous run (multiply values by -1). Overw
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of individual windows or regions to be flipped (e.g. 100000,150000,350000-550000). Alternatively, a file with one position/region per line can be supplied.
 
 ```-c```/```--components``` <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip. The default is to flip the first PC specified in ```PCS``` (```modules/config.py```).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which PC to flip. The default is to flip the first PC specified in ```PCS``` (```config.py```).
 
 <br>
 <br>
@@ -151,7 +151,7 @@ Plot a principal component or heterozygosity (along with per window stats) for a
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```-p```/```--plot_var``` <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```config.py```).
 
 ```-m```/```--metadata```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
@@ -199,7 +199,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Limit the number of worker threads to the specified number.
 
 ```-p```/```--plot_variable``` <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```modules/config.py```).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Specify which values to plot, e.g. "1" for PC 1 or "het" for SNP heterozygosity. The default is to plot the first PC specified in ```PCS``` (```config.py```).
 
 ```-m```/```--metadata```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Path to metadata file (TSV) where first column are sample IDs. Additional columns will be used to annotate data in HTML plot.
@@ -230,7 +230,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 
 # 1.7 &nbsp;| &nbsp; ```config.py```
 
-[Changing the config is not necessary for most applications] ```modules/config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2025-05-26) config looks like this:
+[Changing the config is not necessary for most applications] ```config.py``` inside the WinPCA installation directory contains default values and furthermore parameter settings that can't be specified directly through command line arguments. Please be careful when adjusting default values and config settings. The current (2025-05-26) config looks like this:
 ```
 '''
 Configuration.
