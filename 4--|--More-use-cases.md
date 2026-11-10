@@ -26,14 +26,14 @@ mkdir -p 2504_humans
 FTP_PREFIX=http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  wget -O 2504_humans/chr${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz)
-done < <(cat aux/humans.chrom_sizes.tsv)
+  wget -O 2504_humans/chr${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
+done < aux/humans.chrom_sizes.tsv
 
 # Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs and remove "raw" VCFs
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  bcftools view -O z -m 2 -M 2 -S aux/humans.samples.lst 2504_humans/chr${CHROM}.raw.vcf.gz > 2504_humans/chr${CHROM}.vcf.gz
-  rm -f 2504_humans/chr${CHROM}.raw.vcf.gz
+  bcftools view -O z -m 2 -M 2 -S aux/humans.samples.lst 2504_humans/${CHROM}.raw.vcf.gz > 2504_humans/${CHROM}.vcf.gz
+  rm -f 2504_humans/${CHROM}.raw.vcf.gz
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
@@ -43,8 +43,8 @@ Since in this dataset PASS sites are not annotated as such in the filter column,
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 2504_humans/${CHROM} 2504_humans/chr${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000 --np
-done < <(cat aux/humans.chrom_sizes.tsv)
+  winpca pca 2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000 --np
+done < aux/humans.chrom_sizes.tsv
 ```
 
 ### Re-polarize with a guide sample (HG03078):
@@ -53,7 +53,7 @@ GUIDE_SAMPLE=HG03078
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   winpca polarize 2504_humans/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
-done < <(cat aux/humans.chrom_sizes.tsv)
+done < cat aux/humans.chrom_sizes.tsv
 ```
 
 ### Flip specific windows/chromosomes:
