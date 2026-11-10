@@ -236,8 +236,7 @@ winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PD
 The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ```genomeplot.pc_1.pdf```:
 
 <img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
-
-
+<br>
 
 
 ## Fixing polarization and orientation manually (legacy)
