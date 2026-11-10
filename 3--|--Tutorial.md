@@ -45,7 +45,7 @@ Let's inspect the VCF file first by typing ```zcat anopheles.vcf.gz | less -S```
 2L	186818	.	C	T	.	PASS	.	GT:PL	1/1:1314,105,0	1/1:1238,93,0	1/1:1378,105,0	1/1:414,33,0
 [...]
 ```
-Have a look at the [VCF format specifications](https://samtools.github.io/hts-specs/VCFv4.2.pdf). From the header, we can learn about the reference chromosomes and their lengths contained in this file and about the variant encoding. Both genotype calls (GT) and phred-scaled genotype likelihoods (PL) are included. We will use hard-called genotypes in this tutorial, to use genotype likelihoods instead of hard calls, add ```-v PL``` to the ```winpca pca``` call. The first ten data lines are shown above (and for space reasons only four genotype fields are displayed here). Only ```PASS ``` sites that have passed all quality filters are present. The format field again tells us that for each variant both GT and PL are included. For example, at the first included position (```2L:160999```) sample ```AB0085-C``` has a homozygous call (```1/1```) for the alternative allele ```T```. The phred-scaled corresponding genotype likelihoods are ```1126,87,0```.
+Have a look at the [VCF format specifications](https://samtools.github.io/hts-specs/VCFv4.2.pdf). From the header, we can learn about the reference chromosomes and their lengths contained in this file and about the variant encoding. Both genotype calls (GT) and phred-scaled genotype likelihoods (PL) are included. We will use hard-called genotypes in this tutorial; to use genotype likelihoods instead of hard calls, add ```-v PL``` to the ```winpca pca``` call. The first ten data lines are shown above (and for space reasons only four genotype fields are displayed here). Only ```PASS ``` sites that have passed all quality filters are present. The format field again tells us that for each variant both GT and PL are included. For example, at the first included position (```2L:160999```) sample ```AB0085-C``` has a homozygous call (```1/1```) for the alternative allele ```T```. The phred-scaled corresponding genotype likelihoods are ```1126,87,0```.
 
 <br>
 
@@ -171,7 +171,7 @@ winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10 
 ```
 <img width="1600" alt="winpca_tutorial_chromplot_hetp" src="https://github.com/user-attachments/assets/134e2ee5-2113-4143-af28-b662922df4e0" />
 
-This time, we can see two bands in the inversion region – the individuals heterozygous for the two inversion haplotypes (i.e. the ones from the central band in the PC1 plot) are forming the top band. Since they combine two divergent haplotypes in the inversion region they carry more heterozygous sites! You can spot check this for a few samples IDs using the hover display in both plots.
+This time, we can see two bands in the inversion region – the individuals heterozygous for the two inversion haplotypes (i.e. the ones from the central band in the PC1 plot) are forming the top band. Since they combine two divergent haplotypes in the inversion region they carry more heterozygous sites! You can spot check this for a few sample IDs using the hover display in both plots.
 
 <br>
 
