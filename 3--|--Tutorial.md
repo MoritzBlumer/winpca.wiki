@@ -184,7 +184,7 @@ while IFS= read -r LINE ; do
   SIZE=$(echo "$LINE" | cut -f2)
   winpca pca ${CHROM} anopheles.vcf.gz ${CHROM}:1-${SIZE}
   winpca chromplot ${CHROM} ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g population -i 5
-done done < anopheles.chrom_sizes.tsv
+done < anopheles.chrom_sizes.tsv
 ```
 
 Once all runs have completed without error, make sure that all expected output files are present (```ls -1```). 
