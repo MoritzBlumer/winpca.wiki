@@ -106,6 +106,11 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 
 **Automatic sign polarization.** Demonstration of the WinPCA default polarization method applied to chromosome 2L of the _Anopheles_ dataset used in the tutorial.
 
+<img width="800" alt="f_polarization_modes" src="https://github.com/user-attachments/assets/ec40fc20-81d6-41f9-aad0-fb914aec4645" />
+
+**Automatic sign polarization.** Illustration of WinPCA's different polarization modes (many real-world datasets are much noisier, leading to more improvements of the ML-based models over the adaptive mode): (1) 'adaptive': the <v1.3 default leaves an isolated flipped window at about 40.29 Mb, (2) 'local' is applied after adaptive and fixes that window; while optimal local polarization is good for zoomed-in view or 'locus plots', it can produce suboptimal results for chromosome-wide or genome-wide visualization, (3) 'global' is applied after local by default, and can break local consistency while optimizing global consistency.
+
+
 <br>
 <br>
 
