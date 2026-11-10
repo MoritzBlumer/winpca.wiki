@@ -53,8 +53,8 @@ Have a look at the [VCF format specifications](https://samtools.github.io/hts-sp
 
 The ```winpca pca``` subcommand serves to compute principal components in windows along the genome. It has to be executed separately per chromosome (or scaffold/contig). Let's first have a look at the help text by typing ```winpca pca -h```:
 ```
-usage: winpca pca [-h] [-s] [-w] [-i] [-m] [-p] [-g] [-v] [-t]
-                  [--np] [--x]
+usage: winpca pca [-h] [-t] [-s] [-w] [-i] [-m] [-p] [-q] [-g] [-v] [--np]
+                  [--x] [--wp]
                   <PREFIX> <VARIANT_FILE> <REGION>
 
 positional arguments:
@@ -64,25 +64,29 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  -t, --threads     ​ ​ ​ ​ limit the number of worker threads [6]
-  -s, --samples     ​ ​ ​ ​ comma-separated list of samples OR file with one
-                        sample ID per line
+  -t, --threads     ​ ​ ​ ​ limit the number of worker threads [4]
+  -s, --samples     ​ ​ ​ ​ comma-separated list of samples OR file with one sample ID
+                        per line
   -w, --window_size 
                         window size in base pairs [1000000]
   -i, --increment   ​ ​ ​ ​ step size in base pairs [10000]
   -m, --min_maf     ​ ​ ​ ​ minor allele frequency threshold [0.01]
-  -p, --polarize    ​ ​ ​ ​ sign polarization strategy: auto, guide_samples or
-                        skip [auto]
+  -p, --polarize    ​ ​ ​ ​ sign polarization strategy: adaptive, guide_samples, local,
+                        global or skip [global]
+  -q, --query_samples 
+                        comma-separated list of samples OR file with one sample ID per line
+                        that will be projected onto the PCA space computed from the
+                        remaining samples (projection is only supported with GT input and
+                        projection sample IDs must be a subset of the input samples
   -g, --guide_samples 
-                        one or more (comma-separated) samples to guide PC
-                        polarization (used only if "guide_samples" is selected for
-                        -p/--polarize)
-  -v, --var_format  ​ ​ ​ ​ variant format: GT, GL or PL (GL/PL invoke PCAngsd)
-                        [GT]
+                        one or more (comma-separated) samples to guide PC polarization (used
+                        only if "guide_samples" is selected for -p/--polarize)
+  -v, --var_format  ​ ​ ​ ​ variant format: GT, GL or PL (GL/PL invoke PCAngsd) [GT]
   --np                  disable VCF PASS filter (overrides modules/config.py)
-  --x                   use SNP count (not bp) for window size (-w) and increment
-                        (-i); automatically activates mean imputation and disables
-                        MAF filter
+  --x                   use SNP count (not bp) for window size (-w) and increment (-i);
+                        automatically activates mean imputation and disables MAF filter
+  --wp                  report list of variant positions retained in the per window stat
+                        output (i.e. all variants that survived filtering and went into PCA)
 ```
 
 We must specify at least a prefix for the output files, the path to the variant file and the region. Additionally, we might want to include only a subset of samples that are in the variant file (```-s```), adjust the window size or step size (```-w``` and ```-i```), change the default minor allele frequency threshold (```-m```) or polarize using a guide sample (```-p``` + ```-g```). Let's for now stick with the default parameters and specify variant file, region (even if we want to include the whole chromosome) and a prefix for the output files (let's just use the chromosome name).
@@ -108,32 +112,33 @@ anopheles.vcf.gz
 
 Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values.Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
 ```
-usage: winpca chromplot [-h] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r]
+usage: winpca chromplot [-h] [-t] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r]
+                        [-l]
                         <PREFIX> <REGION>
 
 positional arguments:
-  <PREFIX>            prefix for this WinPCA analysis
-  <REGION>            genomic region in format "chrom:start-end"
+  <PREFIX>             prefix for this WinPCA analysis
+  <REGION>             genomic region in format "chrom:start-end"
 
 options:
-  -h, --help          show this help message and exit
-  -t, --threads     ​ ​ ​ ​ limit the number of worker threads [6]
-  -p, --plot_var  ​ ​ ​ ​ specify what to plot, e.g. "1" for PC 1 or "het" for
-                      SNP heterozygosity (default: first PC) [1]
-  -m, --metadata  ​ ​ ​ ​ path to metadata TSV; first column must contain
-                      sample IDs, all other columns are used to annotate data in
-                      HTML plot
-  -g, --groups    ​ ​ ​ ​ metadata column for color-grouping (requires
-                      -m/--metadata)
-  -c, --colors    ​ ​ ​ ​ HEX codes (drop "#"); check documentation for
-                      formatting instructions (requires -g/--groups)
-  -i, --interval  ​ ​ ​ ​ plot every nth window (e.g. "5" --> every 5th window)
-                      [5]
-  -f, --format    ​ ​ ​ ​ output plot format: HTML, PDF, SVG or PNG (can be a
-                      comma-separated list)
-  --n, --numeric      set flag to apply a continuous color scale (requires
-                      numerical data for -g/--groups)
-  --r, --reverse      set flag to reverse the plotting order (requires -g/--groups)
+  -h, --help           show this help message and exit
+  -t, --threads    ​ ​ ​ ​ limit the number of worker threads [4]
+  -p, --plot_var   ​ ​ ​ ​ specify what to plot, e.g. "1" for PC 1 or "het" for SNP
+                       heterozygosity (default: first PC) [1]
+  -m, --metadata   ​ ​ ​ ​ path to metadata TSV; first column must contain sample IDs,
+                       all other columns are used to annotate data in HTML plot
+  -g, --groups     ​ ​ ​ ​ metadata column for color-grouping (requires -m/--metadata)
+  -c, --colors     ​ ​ ​ ​ HEX codes (drop "#"); check documentation for formatting
+                       instructions (requires -g/--groups)
+  -i, --interval   ​ ​ ​ ​ plot every nth window (e.g. "5" --> every 5th window) [5]
+  -f, --format     ​ ​ ​ ​ output plot format: HTML, PDF, SVG or PNG (can be a comma-
+                       separated list)
+  --n, --numeric       set flag to apply a continuous color scale (requires numerical data
+                       for -g/--groups)
+  --r, --reverse       set flag to reverse the plotting order (requires -g/--groups)
+  -l, --locations  ​ ​ ​ ​ path to locations TSV; 1st field being the sequence id, 2nd
+                       and 3rd the start and end coordinates and 4th (optional) a HEX code
+                       (default is #ff0000)
 ```
 
 To color individuals by population in the output plot, we will use the supplied metadata file, let's first check it out by typing ```head anopheles.metadata.tsv```:
@@ -226,7 +231,6 @@ COLORS='UGgam:5698f5,BFgam:fc8d05,GNgam:5db064,GHgam:c7342a'
 # genomeplot
 CHROMS='2L,2R,3L,3R,X'
 winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PDF,HTML -c $COLORS 
-
 ```
 
 The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ```genomeplot.pc_1.pdf```:
@@ -236,7 +240,8 @@ The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ``
 
 
 
-## Fixing polarization and orientation manually
+## Fixing polarization and orientation manually (legacy)
+
 If the output from automatic polarization and orientation is not completely correct (this was more common in versions <=1.2 that lacked ML-mased polarization and the ```orient``` module), ```winpca flip``` makes it easy to flip individual windows (```-w```) or entire chromosomes (```--r```). Older WinPCA versions, or invoking ```winpca pca``` with the old ```-p adaptive``` polarization mode would have produced a version of this dataset where a few windows and chromosome 3L required manual curation, using ```winpca flip```:
 
 ```
@@ -247,10 +252,12 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  --r, --reflect        set flag to reflect the entire chromosome, i.e. to flip all windows (--r/--reflect is
-                        applied independently from -w/--windows and they can be used together
-  -w, --windows     ​ ​ ​ ​ comma-separated list of positions (e.g. 100000) and/or regions (e.g.
-                        100000-250000) to flip OR file with one position/region per line
+  --r, --reflect        set flag to reflect the entire chromosome, i.e. to flip all windows
+                        (--r/--reflect is applied independently from -w/--windows and they
+                        can be used together
+  -w, --windows     ​ ​ ​ ​ comma-separated list of positions (e.g. 100000) and/or
+                        regions (e.g. 100000-250000) to flip OR file with one
+                        position/region per line
   -c, --components  ​ ​ ​ ​ principal components to flip (default: first PC) [1]
 ```
 Again, we must provide the ```PREFIX``` to identify different runs, then we can use ```-w``` and ```--r``` to flip specific windows or entire chromosomes.
