@@ -186,9 +186,59 @@ Once all runs have completed without error, make sure that all expected output f
 
 <br>
 
-## Flip windows/chromosomes manually
+## Orient chromosomes consistently
 
-While browsing the new output files, you may realize that the auto-polarization wasn't 100% effective, and a few regions, e.g. 44450000-59900000 and the entire chromosome 3L should be flipped. When browsing at higher resolution, a few smaller regions will come up. These can be fixed using the ```winpca flip```command. Let's look at the help menu first (```-h```):
+Having fixed the polarization, we can automatically orient entire chromosome's signs consistently, i.e. making them have the same direction in PC space. ```winpca orient``` loads the PC data from various the specified runs and reverses the sign of entire chromosomes to make them consistent for genome-wide plotting. The input files are overwritten with the reoriented files. 
+
+```
+usage: winpca orient [-h] [-c] <RUN_PREFIX> <RUN_IDS>
+
+positional arguments:
+  <RUN_PREFIX>          prefix shared by all chromosome runs to orient
+  <RUN_IDS>             comma-separated list of run IDs to orient, format: e.g.
+                        {prefix}.{run_id}.pc_1.tsv.gz
+
+options:
+  -h, --help            show this help message and exit
+  -c, --components  ​ ​ ​ ​ comma-separated list of principal components to orient [1,2]
+```
+
+Run ```winpca orient``` for all chromosomes:
+
+```
+# orient
+CHROMS='2L,2R,3L,3R,X'
+winpca orient ./ $CHROMS
+
+```
+<br>
+
+
+## Genome-wide plot
+
+Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN_IDs```. 
+We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
+
+```
+# set custom colors and plotting order
+COLORS='UGgam:5698f5,BFgam:fc8d05,GNgam:5db064,GHgam:c7342a'
+
+# genomeplot
+CHROMS='2L,2R,3L,3R,X'
+winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PDF,HTML -c $COLORS 
+
+```
+
+The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ```genomeplot.pc_1.pdf```:
+
+<img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
+
+
+
+
+## Fixing polarization and orientation manually
+If the output from automatic polarization and orientation is not completely correct (this was more common in versions <=1.2 that lacked ML-mased polarization and the ```orient``` module), ```winpca flip``` makes it easy to flip individual windows (```-w```) or entire chromosomes (```--r```). Older WinPCA versions, or invoking ```winpca pca``` with the old ```-p adaptive``` polarization mode would have produced a version of this dataset where a few windows and chromosome 3L required manual curation, using ```winpca flip```:
+
 ```
 usage: winpca flip [-h] [--r] [-w] [-c] <PREFIX>
 
@@ -212,22 +262,3 @@ winpca flip X -w 1400000,4150000-4300000,5600000-8150000,20400000-21100000,21250
 ```
 
 <br>
-
-## Genome-wide plot
-
-Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN_IDs```. 
-We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
-
-```
-# set custom colors and plotting order
-COLORS='UGgam:5698f5,BFgam:fc8d05,GNgam:5db064,GHgam:c7342a'
-
-# genomeplot
-CHROMS='2L,2R,3L,3R,X'
-winpca genomeplot ./ $CHROMS -g population -m anopheles.metadata.tsv -i 50 -f PDF,HTML -c $COLORS 
-
-```
-
-The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ```genomeplot.pc_1.pdf```:
-
-<img width="1632" alt="image" src="https://github.com/user-attachments/assets/8c4111e8-0e33-446b-8eb8-98ab7349710a">
