@@ -13,7 +13,7 @@ unzip aux.zip && rm -f aux.zip
 ```
 
 ## 4.1 &nbsp;| &nbsp; 2,504 humans 
-**Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))**
+**Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue)**
 
 Requirement: [bcftools](https://github.com/samtools/bcftools)
 
@@ -26,7 +26,7 @@ mkdir -p 2504_humans
 FTP_PREFIX=http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  wget -O 2504_humans/${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz)
+  wget -O 2504_humans/chr${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz)
 done < <(cat aux/humans.chrom_sizes.tsv)
 
 # Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs and remove "raw" VCFs
@@ -43,13 +43,13 @@ Since in this dataset PASS sites are not annotated as such in the filter column,
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca d2504_humans/${CHROM} 2504_humans/${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000 --np
+  winpca pca 2504_humans/${CHROM} 2504_humans/chr${CHROM}.vcf.gz ${CHROM}:1-${SIZE} -i 100000 --np
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
 ### Re-polarize with a guide sample (HG03078):
 ```
-GUIDE_SAMPLE= HG03078
+GUIDE_SAMPLE=HG03078
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   winpca polarize 2504_humans/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
@@ -86,7 +86,7 @@ COLORS='LWK:b7984d,GWD:e2b64c,MSL:d0b64d,ACB:d49a43,ASW:c16b36,YRI:e1b65a,ESN:eb
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca chromplot 2504_humans/${chrom} ${CHROM}:1-${SIZE} -g population -m 2504_humans/humans.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+  winpca chromplot 2504_humans/${CHROM} ${CHROM}:1-${SIZE} -g population -m aux/humans.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
@@ -196,10 +196,10 @@ REGION=${CHROM}:1-10000000
 winpca pca 110_cannabis/${PREFIX} 110_cannabis/cannabis.vcf.gz $REGION -w 500000 -i 50000
 
 # reflect results to be consistent with the genome-wide plot
-winpca flip $REGION 110_cannabis/${PREFIX} --r
+winpca flip 110_cannabis/${PREFIX} --r
 
 # plot
-winpca chromplot 110_cannabis/${NAME} 09:1-9000000 -g clade -m aux/cannabis.metadata.tsv -c $COLORS -f HTML,PDF
+winpca chromplot 110_cannabis/${PREFIX} 09:1-9000000 -g clade -m aux/cannabis.metadata.tsv -c $COLORS -f HTML,PDF
 ```
 
 <br/>
@@ -221,7 +221,7 @@ wget -O 290_cichlids/cichlids.vcf.gz [**LINK**]
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 290_cichlids/${CHROM} 290_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
+  winpca pca 290_cichlids/chr${CHROM} 290_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -230,7 +230,7 @@ done < <(cat aux/cichlids.chrom_sizes.tsv)
 GUIDE_SAMPLE=2021cicX11218981
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  winpca polarize 290_cichlids/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
+  winpca polarize 290_cichlids/chr${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -306,7 +306,7 @@ while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
   winpca pca 71_phyllotis/${CHROM} 71_phyllotis/${CHROM}.beagle.gz ${CHROM}:1-${SIZE} -i 25000 -v GL
-done < <(aux/phyllotis.chrom_sizes.tsv)
+done < aux/phyllotis.chrom_sizes.tsv
 ```
 
 ### Flip specific windows/chromosomes:
