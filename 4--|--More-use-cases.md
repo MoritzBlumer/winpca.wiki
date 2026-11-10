@@ -1,11 +1,11 @@
 ## Disclaimer
-Below is the source code used to generate Fig. 1 from our [paper](https://academic.oup.com/bioinformatics/article/41/10/btaf529/8261369). All can be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend completing the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and will not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script (except temporary changes to the WinPCA config in section 4.1). Since ```v1.3```, the new ML-based polarization and the new ```winpca orient``` module make most (or all, not tested) custom guide sample polarization and manual flipping obsolete (see the remaining documentation).
+Below is the source code used to generate Fig. 1 from our [paper](https://academic.oup.com/bioinformatics/article/41/10/btaf529/8261369). All data can be downloaded from public databases as described below. Even though all analyses should be reproducible by following the below instructions, we recommend completing the [tutorial](https://github.com/MoritzBlumer/winpca/wiki/3--%7C--Tutorial) first. Some of the below analyses require increased computational resources and will not be feasible to run on a personal computer. All commands listed below are relative to your current working directory and could theoretically be run like a BASH script. Since ```v1.3```, the new ML-based polarization and the new ```winpca orient``` module make most (or all, not tested) custom guide sample polarization and manual flipping obsolete (see the remaining documentation).
 
 ## Auxiliary files and setup
 Some auxiliary files (e.g. metadata, chromosome sizes) are available for download and are derived from the linked repositories and publications. First, download these prepared files:
 ```
 # set up and enter working directory
-mkdir -p wicpca_use_cases && cd wicpca_use_cases
+mkdir -p winpca_use_cases && cd winpca_use_cases
 
 # fetch and decompress auxiliary files
 wget https://github.com/MoritzBlumer/misc/raw/refs/heads/main/aux.zip
@@ -26,7 +26,7 @@ mkdir -p 2504_humans
 FTP_PREFIX=http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  wget -O 2504_humans/chr${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
+  wget -O 2504_humans/${CHROM}.raw.vcf.gz ${FTP_PREFIX}/1kGP_high_coverage_Illumina.${CHROM}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
 done < aux/humans.chrom_sizes.tsv
 
 # Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs and remove "raw" VCFs
@@ -38,7 +38,7 @@ done < <(cat aux/humans.chrom_sizes.tsv)
 ```
 
 ### Run windowed PCA chromosome-wise:
-Since in this dataset PASS sites are not annotated as such in the filter column, set the ```--np```flag which disables the ```VCF_PASS_FILTER``` setting in the WinPCA config file (```winpca/modules/config.py```). Now process all chromosomes in a loop:
+Since in this dataset PASS sites are not annotated as such in the filter column, set the ```--np``` flag which disables the ```VCF_PASS_FILTER``` setting in the WinPCA config file (```winpca/modules/config.py```). Now process all chromosomes in a loop:
 ```
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
@@ -53,7 +53,7 @@ GUIDE_SAMPLE=HG03078
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   winpca polarize 2504_humans/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
-done < cat aux/humans.chrom_sizes.tsv
+done < aux/humans.chrom_sizes.tsv
 ```
 
 ### Flip specific windows/chromosomes:
@@ -74,7 +74,7 @@ winpca flip 2504_humans/chr15 -w 18600000
 winpca flip 2504_humans/chr17 -w 26500000
 winpca flip 2504_humans/chr18 -w 16500000-17500000,33500000
 winpca flip 2504_humans/chr20 -w 20500000
-winpca flip 2504_humans/chr11 -w 110500000
+winpca flip 2504_humans/chr21 -w 110500000
 ```
 
 ### Plot chromosome-wise:
@@ -96,7 +96,7 @@ done < <(cat aux/humans.chrom_sizes.tsv)
 CHROMS=$(cut -f1 aux/humans.chrom_sizes.tsv | tr '\n' ',' | sed 's/.$//')
 
 # plot
-winpca genomeplot 2504_humans/ $CHROMS -g clade -m aux/humans.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
+winpca genomeplot 2504_humans/ $CHROMS -g population -m aux/humans.metadata.tsv -i 50 -f PDF,HTML -c $COLORS
 ```
 
 ### Increased resolution scan of the 17q21 inversion:
@@ -221,7 +221,7 @@ wget -O 290_cichlids/cichlids.vcf.gz [**LINK**]
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca pca 290_cichlids/chr${CHROM} 290_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
+  winpca pca 290_cichlids/${CHROM} 290_cichlids/cichlids.vcf.gz ${CHROM}:1-${SIZE}
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -230,7 +230,7 @@ done < <(cat aux/cichlids.chrom_sizes.tsv)
 GUIDE_SAMPLE=2021cicX11218981
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  winpca polarize 290_cichlids/chr${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
+  winpca polarize 290_cichlids/${CHROM} -c 1 -p guide_samples -g $GUIDE_SAMPLE
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -257,7 +257,7 @@ COLORS='F3:7a7a7a,F2:ababab,F1:5a7ce8,G0_F:f08018,G0_M:109410'
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca chromplot 290_cichlids/chr${CHROM} chr${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+  winpca chromplot 290_cichlids/${CHROM} chr${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
