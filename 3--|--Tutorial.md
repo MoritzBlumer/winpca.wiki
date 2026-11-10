@@ -20,7 +20,7 @@ anopheles.metadata.tsv
 anopheles.vcf.gz
 ```
 
-Lets inspect the VCF file first by typing ```zcat anopheles.vcf.gz | less -S```:
+Let's inspect the VCF file first by typing ```zcat anopheles.vcf.gz | less -S```:
 
 ```
 ##fileformat=VCFv4.1
@@ -110,7 +110,7 @@ anopheles.vcf.gz
 
 ## Chromosomal plot
 
-Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values.Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
+Next, we will have a look at the output by generating a chromosome-wide plot of PC1 values. Let's start with looking at the help menu for chromosome plots (```winpca chromplot -h```):
 ```
 usage: winpca chromplot [-h] [-t] [-p] [-m] [-g] [-c] [-i] [-f] [--n] [--r]
                         [-l]
@@ -154,7 +154,7 @@ AB0126-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  22.76
 AB0127-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  30.3
 AB0128-C        BFgam   Burkina Faso    Bana    M       11.233  -4.472  30.44
 ```
-We will provide the metadata file through ```-m``` and specify the 'population' column, for ```-g```. Since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. Per default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```). Let's create a plot for chromosome 2L, specifying the ```PREFIX``` '2L' that we used in the ```winpca pca``` run to help the ```chromplot``` module locate the input files. We furthermore specify the same ```REGION``` again.
+We will provide the metadata file through ```-m``` and specify the 'population' column, for ```-g```. Since this is for initial exploration of the results, we plot only every 10th window to reduce compute time and file size. By default, PC1 is plotted and and the output format is HTML (this can be changed with options ```-p``` and ```-f```). Let's create a plot for chromosome 2L, specifying the ```PREFIX``` '2L' that we used in the ```winpca pca``` run to help the ```chromplot``` module locate the input files. We furthermore specify the same ```REGION``` again.
 ```
 winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
 ```
@@ -162,9 +162,9 @@ winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10
 After successful completion, an HTML file should have been created (```2L.pc_1.html```). Let's open it in a web browser and have a look: 
 <img width="1600" alt="winpca_tutorial_chromplot_pc1" src="https://github.com/user-attachments/assets/e0c355b2-0638-4600-975b-49032834a7cf" />
 
-Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by each individual. We can see what looks like a polymorphic [inversion](https://www.tandfonline.com/doi/pdf/10.1080/11250008509440343) at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sorting into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
+Each individual is represented by a line, and colors correspond with the four populations. The small panel on top shows the percentage of variance explained by PC1 in each window. We can see what looks like a polymorphic [inversion](https://www.tandfonline.com/doi/pdf/10.1080/11250008509440343) at ~ 20-43 Mbp. This region also corresponds with an increased percentage of explained variance. Individuals homozygous for the inverted or non-inverted configuration sort into the top and bottom bands, and heterozygous individuals forming the intermediate band. Try zooming in and out to inspect areas of interest or hide and show data groups by clicking on them in the legend. 
 
-Let's have a look at the rate of heterozygosity along the genome next, which has already been calculated. We only need to adjusting the plotting prompt by specifying 'het' for the ```-p```argument:
+Let's have a look at the rate of heterozygosity along the genome next, which has already been calculated. We only need to adjust the plotting prompt by specifying 'het' for the ```-p``` argument:
 
 ```
 winpca chromplot 2L 2L:1-49364325 -m anopheles.metadata.tsv -g population -i 10 -p het
@@ -184,7 +184,7 @@ while IFS= read -r LINE ; do
   SIZE=$(echo "$LINE" | cut -f2)
   winpca pca ${CHROM} anopheles.vcf.gz ${CHROM}:1-${SIZE}
   winpca chromplot ${CHROM} ${CHROM}:1-${SIZE} -m anopheles.metadata.tsv -g population -i 5
-done < <(cat anopheles.chrom_sizes.tsv)
+done done < anopheles.chrom_sizes.tsv
 ```
 
 Once all runs have completed without error, make sure that all expected output files are present (```ls -1```). 
@@ -193,7 +193,7 @@ Once all runs have completed without error, make sure that all expected output f
 
 ## Orient chromosomes consistently
 
-Having fixed the polarization, we can automatically orient entire chromosome's signs consistently, i.e. making them have the same direction in PC space. ```winpca orient``` loads the PC data from various the specified runs and reverses the sign of entire chromosomes to make them consistent for genome-wide plotting. The input files are overwritten with the reoriented files. 
+While sign polarization of different windows is handled automatically during ```winpca pca``` (which invokes the ```polarize``` module), we can automatically orient entire chromosomes' signs consistently, i.e. making them have the same direction in PC space. ```winpca orient``` loads the PC data from various specified runs and reverses the sign of entire chromosomes to make them consistent for genome-wide plotting. The input files are overwritten with the reoriented files. 
 
 ```
 usage: winpca orient [-h] [-c] <RUN_PREFIX> <RUN_IDS>
@@ -221,7 +221,7 @@ winpca orient ./ $CHROMS
 
 ## Genome-wide plot
 
-Having fixed the polarization, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX```that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used. and pass the a comma-separated list of chromosome names as the ```RUN_IDs```. 
+Having oriented all chromosomes, let's finally generate a PC1 plot of all chromosomes. This time, we manually specify the plotting order and plot color for the different populations. We need to supply a ```RUN_PREFIX``` that is shared by all previous runs that we want to include. In our case, the run prefixes are the chromosome names and we can just specify './' to indicate that no shared prefix is used, and pass the a comma-separated list of chromosome names as the ```RUN_IDs```. 
 We furthermore specify HEX codes (without the '#') for all populations (```-c```) whereby the sequence of color specifications also determines plotting order of the groups. Finally, we also export a PDF version of the plot (```-f```).
 
 ```
@@ -242,7 +242,7 @@ The genome-wide plots should now be present as ```genomeplot.pc_1.html``` and ``
 
 ## Fixing polarization and orientation manually (legacy)
 
-If the output from automatic polarization and orientation is not completely correct (this was more common in versions <=1.2 that lacked ML-mased polarization and the ```orient``` module), ```winpca flip``` makes it easy to flip individual windows (```-w```) or entire chromosomes (```--r```). Older WinPCA versions, or invoking ```winpca pca``` with the old ```-p adaptive``` polarization mode would have produced a version of this dataset where a few windows and chromosome 3L required manual curation, using ```winpca flip```:
+If the output from automatic polarization and orientation is not completely correct (this was more common in versions <=1.2 that lacked ML-based polarization and the ```orient``` module), ```winpca flip``` makes it easy to flip individual windows (```-w```) or entire chromosomes (```--r```). Older WinPCA versions, or invoking ```winpca pca``` with the old ```-p adaptive``` polarization mode would have produced a version of this dataset where a few windows and chromosome 3R required manual curation, using ```winpca flip```:
 
 ```
 usage: winpca flip [-h] [--r] [-w] [-c] <PREFIX>
