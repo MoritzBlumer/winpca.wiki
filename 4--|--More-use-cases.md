@@ -32,7 +32,7 @@ done < aux/humans.chrom_sizes.tsv
 # Subsample to 2504 core (high coverage WGS) samples and keep only biallellic SNPs and remove "raw" VCFs
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
-  bcftools view -O z -m 2 -M 2 -S aux/humans.samples.lst 2504_humans/${CHROM}.raw.vcf.gz > 2504_humans/${CHROM}.vcf.gz
+  bcftools view -O z -m 2 -M 2 -v snps -S aux/humans.samples.lst 2504_humans/${CHROM}.raw.vcf.gz > 2504_humans/${CHROM}.vcf.gz
   rm -f 2504_humans/${CHROM}.raw.vcf.gz
 done < <(cat aux/humans.chrom_sizes.tsv)
 ```
@@ -67,14 +67,13 @@ winpca flip 2504_humans/chr6 -w 63500000
 winpca flip 2504_humans/chr7 -w 58500000-62500000,69500000,76500000
 winpca flip 2504_humans/chr8 -w 10000000,23500000,34500000,36500000
 winpca flip 2504_humans/chr10 --r 
-winpca flip 2504_humans/chr11 -w 89500000,37500000,86500000
+winpca flip 2504_humans/chr11 -w 89500000,37500000,86500000,110500000
 winpca flip 2504_humans/chr12 -w 110500000
 winpca flip 2504_humans/chr14 --r -w 67400000
 winpca flip 2504_humans/chr15 -w 18600000
 winpca flip 2504_humans/chr17 -w 26500000
 winpca flip 2504_humans/chr18 -w 16500000-17500000,33500000
 winpca flip 2504_humans/chr20 -w 20500000
-winpca flip 2504_humans/chr21 -w 110500000
 ```
 
 ### Plot chromosome-wise:
@@ -257,7 +256,7 @@ COLORS='F3:7a7a7a,F2:ababab,F1:5a7ce8,G0_F:f08018,G0_M:109410'
 while IFS= read -r LINE ; do
   CHROM=$(echo "$LINE" | cut -f1)
   SIZE=$(echo "$LINE" | cut -f2)
-  winpca chromplot 290_cichlids/${CHROM} chr${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
+  winpca chromplot 290_cichlids/${CHROM} ${CHROM}:1-${SIZE} -g generation -m aux/cichlids.metadata.tsv -f PDF,HTML -i 5 -c $COLORS
 done < <(cat aux/cichlids.chrom_sizes.tsv)
 ```
 
@@ -280,7 +279,7 @@ winpca genomeplot 290_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 # create a directory
 mkdir -p 71_phyllotis
 
-# fetch VCF
+# fetch BEAGLE
 wget -O 71_phyllotis/chr1.beagle.gz [**LINK**]
 wget -O 71_phyllotis/chr2.beagle.gz [**LINK**]
 wget -O 71_phyllotis/chr3.beagle.gz [**LINK**]
