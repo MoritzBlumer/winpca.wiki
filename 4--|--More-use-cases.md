@@ -13,7 +13,7 @@ unzip aux.zip && rm -f aux.zip
 ```
 
 ## 4.1 &nbsp;| &nbsp; 2,504 humans 
-**Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al. (2022)](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))**
+**Data from the [1000 Genomes project](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) ([Byrska-Bishop et al., 2022](https://www.cell.com/cell/fulltext/S0092-8674(22)00991-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867422009916%3Fshowall%3Dtrue))**
 
 Requirement: [bcftools](https://github.com/samtools/bcftools)
 
