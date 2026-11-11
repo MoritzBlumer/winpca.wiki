@@ -101,9 +101,9 @@ winpca genomeplot 2504_humans/ $CHROMS -g population -m aux/humans.metadata.tsv 
 ### Increased resolution scan of the 17q21 inversion:
 ```
 # set PREFIX,CHROM, REGION 
-PREFIX=8p23_inv
-CHROM=chr8
-REGION=${CHROM}:6000000-14000000
+PREFIX=17q21_inv
+CHROM=chr17
+REGION=${CHROM}:44000000-48000000
 
 # index VCF
 bcftools index --threads 10 2504_humans/${CHROM}.vcf.gz
@@ -115,7 +115,7 @@ bcftools view -O z 2504_humans/${CHROM}.vcf.gz $REGION > 2504_humans/${PREFIX}.v
 winpca pca 2504_humans/${PREFIX} 2504_humans/${PREFIX}.vcf.gz $REGION -w 100000 -i 10000 --np
 
 # plot
-winpca chromplot 2504_humans/${PREFIX} chr17:45150000-46600000 -g population -m aux/humans.metadata.tsv -c $COLORS -f HTML,PDF
+winpca chromplot 2504_humans/${PREFIX} $REGION -g population -m aux/humans.metadata.tsv -c $COLORS -f HTML,PDF
 ```
 
 ## 4.2 &nbsp;| &nbsp; 110 _Cannabis sativa_ 
@@ -204,7 +204,7 @@ winpca chromplot 110_cannabis/${PREFIX} 09:1-9000000 -g clade -m aux/cannabis.me
 <br/>
 
 ## 4.3 &nbsp;| &nbsp; 290 cichlids
-**Data from [Blumer et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.07.28.605452v1.abstract)**
+**Data from [Blumer et al. (2025)](https://www.repository.cam.ac.uk/bitstreams/7df35a3c-1790-4fe0-a9f1-0e6cf7e96dea/download)**
 
 ### Download the VCF:
 ```
@@ -212,7 +212,7 @@ winpca chromplot 110_cannabis/${PREFIX} 09:1-9000000 -g clade -m aux/cannabis.me
 mkdir -p 290_cichlids
 
 # fetch VCF
-wget -O 290_cichlids/cichlids.vcf.gz [**LINK**]
+wget -O 290_cichlids/cichlids.vcf.gz https://api.figshare.com/v2/file/download/57997153
 ```
 
 ### Run windowed PCA chromosome-wise:
@@ -272,31 +272,17 @@ winpca genomeplot 290_cichlids/ $CHROMS -g generation -m aux/cichlids.metadata.t
 <br/>
 
 ## 4.4 &nbsp;| &nbsp; 71 rodents
-**Data from [Quiroga-Carmona et al. (2024)](https://www.biorxiv.org/content/10.1101/2024.08.31.610610v2.full)**
+**Data from [Quiroga-Carmona et al. (2025)](https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.71783)**
 
 ### Fetch autosomal BEAGLE files:
 ```
 # create a directory
 mkdir -p 71_phyllotis
 
-# fetch BEAGLE
-wget -O 71_phyllotis/chr1.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr2.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr3.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr4.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr5.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr6.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr7.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr8.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr9.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr10.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr11.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr12.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr14.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr15.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr16.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr17.beagle.gz [**LINK**]
-wget -O 71_phyllotis/chr18.beagle.gz [**LINK**]
+# fetch BEAGLE files
+wget -O 71_phyllotis/71_phyllotis.zip https://api.figshare.com/v2/file/download/58004389
+unzip -j 71_phyllotis/71_phyllotis.zip -d 71_phyllotis
+rm -f 71_phyllotis/71_phyllotis.zip
 ```
 
 ### Run windowed PCA chromosome-wise:
