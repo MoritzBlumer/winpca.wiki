@@ -38,7 +38,7 @@ Perform windowed PCA on called genotypes (GT) or on genotype likelihoods (GL/PL)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Relative or absolute path to an optionally gzipped (.gz) input file containing variants. Variants may be hard-called genotypes (GT), genotype likelihoods (GL) or phred-scaled genotype likelihoods (PL). GT, GL or PL are supported for VCF or TSV input files, while BEAGLE files are expected to contain GL formatted likelihoods. Please refer to [File Format Specifications](https://github.com/MoritzBlumer/winpca/wiki/2--%7C--File-format-specifications) for more details.
 
 ```REGION```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Genomic region. Region must be specified in the format chrom:start-end, 'chrom' being the sequence ID in the variant file (e.g. the CHROM column in a VCF), 'start' the start position and 'end' the end position. To perform a WinPCA analysis for a an entire chr1 of size 12,562,894 bp, specify 'chr1:1-12562894'. Alternatively, only a part of chromosome can be specified.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Genomic region. Region must be specified in the format chrom:start-end, 'chrom' being the sequence ID in the variant file (e.g. the CHROM column in a VCF), 'start' the start position and 'end' the end position. To perform a WinPCA analysis for the full chr1 of size 12,562,894 bp, specify 'chr1:1-12562894'. Alternatively, only a part of chromosome can be specified.
 
 ### optional arguments
 
@@ -214,7 +214,7 @@ Plot a principal component or heterozygosity for multiple specified input chromo
 ### positional arguments
 
 ```RUN PREFIX```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosomes runs to be included in genome-wide plot.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Prefix that is shared by all chromosome runs to be included in genome-wide plot.
 
 ```RUN IDs```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comma-separated list of run IDs to include. ```RUN PREFIX```+```RUN ID```+.suffix (e.g. '.pc_1.tsv.gz') will be used to load input files from different runs. The sequence of the specified ```RUN ID```s determines plotting order.
@@ -322,10 +322,10 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In most cases, PC1 will load the most interpretable axes of variation in windowed analyses. While WinPCA internally captures PCs 1-10, by default, output files are produced for PC1 and PC2 only. This behavior can be changed and any combination of available PCs (1-10) can be specified. E.g. ```[2, 4, 9]``` would generate output ```.tsv.gz``` files for PC2, PC4 and PC9. Other modules are also aware of this setting. ```winpca polarize``` will by default polarize all specified ```PCS``` while ```winpca flip```, ```winpca chromplot``` and ```winpca genomeplot``` will take the first specified one. ```PCS``` should not be changed during a single WinPCA analysis since modules subsequent to ```winpca pca``` rely on this setting to infer what data is available.
 
 ```PCANGSD_EM_EIG```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sets PCAngsd '-eig' parameter, which determines the number of eigenvectors used to model allele frequencies. Setting it to ```0``` disables iterative approach and the covariance matrix, similar to  automatic determination of eigenvectors (see [PCAngsd documentation](http://www.popgen.dk/software/index.php/PCAngsd)).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sets PCAngsd '-eig' parameter, which determines the number of eigenvectors used to model allele frequencies. Setting it to ```0``` disables iterative approach and the covariance matrix, similar to  automatic determination of eigenvectors (see [PCAngsd documentation](https://github.com/rosemeis/pcangsd)).
 
 ```PCANGSD_EM_ITER```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Determines the maximum number of EM iterations in the PCAngsd emPCA() function. Setting it to ```0``` means no iteration (see [PCAngsd documentation](http://www.popgen.dk/software/index.php/PCAngsd))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Determines the maximum number of EM iterations in the PCAngsd emPCA() function. Setting it to ```0``` means no iteration (see [PCAngsd documentation](https://github.com/rosemeis/pcangsd))
 
 ```GT_MIN_VAR_PER_W```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the minimal threshold of variants per window to perform a PCA. If less than the specified number of variants remain after internal filtering (e.g. ```min_maf``` filter), no PCA is performed, and the window is represented as missing data in the output. For GT data, >20 variable sites often still provide meaningful results, even though more sites are preferred, and it is not recommended to lower the threshold further.
@@ -334,7 +334,7 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Like GT_MIN_VAR_PER_W, but a slightly more stringent threshold for PCAs on genotype likelihood input data (GL, PL).
 
 ```VCF_PASS_FILTER```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour. The ```--np``` ("no pass filter") in the ```winpca pca``` overrides and the ```VCF_PASS_FILTER``` and sets it to ```False```.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects VCF input. Default behaviour is to only include sites that are annotated with a PASS filter. Set VCF_PASS_FILTER to ```False``` to disable this behaviour. The ```--np``` ("no pass filter") in ```winpca pca``` overrides the ```VCF_PASS_FILTER``` and sets it to ```False```.
 
 ```SKIP_MONOMORPHIC```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects hard-called genotype (GT) input data. It is generally recommended to exclude monomorphic/invariant sites from PCA. Set SKIP_MONOMORPHIC to ```False``` to disable invariant sites being removed before PCA.
@@ -343,7 +343,7 @@ While the parameters in the DEFAULTS section are all command line options and ex
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This only affects the handling of missing data with hard called genotype (GT) input. The default behaviour is to impute missing calls with the mean of the non-missing genotypes for the respective site. If four samples A, B, C and D had GT calls ```0/0```, ```0/1```, ```1/1``` and ```./.``` for a given site, these would encode for _homozygous ancestral_, _heterozygous_, _homozygous derived_ and _missing_, respectively. Internally (and in a TSV GT input file) they would be represented as ```0``` (_homozygous ancestral_), ```1``` (_heterozygous_), ```2``` (_homozygous derived_) and ```-1``` (_missing_). Since PCA algorithms do not handle missing data well, any site/variant with at least one missing GT call (encoded as ```./.``` or ```-1```) would be removed from a window if GT_MEAN_IMPUTE is set to ```False```. This has the advantage that only high quality variant calls are processed, and would be the preferred option in an ideal world. However, missing data is usually present even in high quality datasets, and with a growing number of samples, ever more sites will have at least a single sample with a missing call. Ultimately, this will often cause the majority of sites to be effectively removed from the analysis, even if 99% of individuals have high quality calls for these sites. For this reason, the default behaviour (```GT_MEAN_IMPUTE = True```) is to mean-impute missing genotype calls on the fly to prevent losing most of the information. Mean imputation is one of the simplest genotype imputation strategies and has limitations. In the above example, the mean of the non-missing calls (0 + 1 + 2)/3 = 1 would be filled in for the missing call. This allows to include variants despite missing genotype calls, but will cause samples with high missingness to be potentially misrepresented in the output. While mean imputation is a workaround and can produce acceptable results, we recommend to either impute high missingness datasets with a more sophisticated approach (e.g. with [Eagle2](https://alkesgroup.broadinstitute.org/Eagle/#x1-130004)) prior to running WinPCA, or to input genotype likelihoods (GL/PL, ```winpca pca``` option ```-v/--var_format```) to entirely circumvent the issue of missing variant calls.
 
 ```PROC_TRAIL_TRUNC_W```<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sometimes variants are left between the end of the last window and the end of the specified ```<REGION>``` (```winpca pca```) but there is not enough space (or variants in ```--x```mode) to fit another window. The setting determines whether such a "truncated trailing window" is processed or ignored. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sometimes variants are left between the end of the last window and the end of the specified ```<REGION>``` (```winpca pca```) but there is not enough space (or variants in ```--x``` mode) to fit another window. The setting determines whether such a "truncated trailing window" is processed or ignored. 
 
 ```N_PREV_WINDOWS```<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This affects only the adaptive polarization method to harmonize the signs of principal components (eigenvectors) across windows of a chromosome. ```N_PREV_WINDOWS``` determines the number of previous windows to consider for the polarization decision of the current window while moving from the left-most to the right-most window. It might be worth trying larger values in specific cases.
